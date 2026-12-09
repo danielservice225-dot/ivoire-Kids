@@ -1,0 +1,472 @@
+<!DOCTYPE html><html lang="fr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carte et Bibliothèque des Peuples — Ivoire Kids</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="96be8a118bc43eac===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ivorian-orange': '#E86A00',
+        'ivorian-green': '#009E60',
+        'sunny-yellow': '#F59E0B',
+        'sky-blue': '#0284C7',
+        'soft-violet': '#7C4DFF',
+        'success': '#16A34A',
+        'warning': '#D97706',
+        'light-primary': '#984300',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#BE5600',
+        'light-on-primary-container': '#FFFBFF',
+        'light-secondary': '#006D40',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#7BF7B0',
+        'light-on-secondary-container': '#007244',
+        'light-tertiary': '#652FE8',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#7E51FF',
+        'light-on-tertiary-container': '#FFFBFF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F6',
+        'light-on-background': '#251912',
+        'light-surface': '#FFF8F6',
+        'light-surface-dim': '#ECD5CB',
+        'light-surface-bright': '#FFF8F6',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF1EB',
+        'light-surface-container': '#FFEAE0',
+        'light-surface-container-high': '#FBE3D8',
+        'light-surface-container-highest': '#F5DED3',
+        'light-on-surface': '#251912',
+        'light-surface-variant': '#FDDCCC',
+        'light-on-surface-variant': '#584236',
+        'light-outline': '#8C7264',
+        'light-outline-variant': '#E0C0B1',
+        'light-inverse-surface': '#3B2D26',
+        'light-inverse-on-surface': '#FFEDE5',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#EA6B03',
+        'dark-on-primary-container': '#471B00',
+        'dark-secondary': '#61DD98',
+        'dark-on-secondary': '#00391F',
+        'dark-secondary-container': '#17A566',
+        'dark-on-secondary-container': '#002815',
+        'dark-tertiary': '#CDBDFF',
+        'dark-on-tertiary': '#370096',
+        'dark-tertiary-container': '#9A7BFF',
+        'dark-on-tertiary-container': '#2E0081',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C110B',
+        'dark-on-background': '#F5DED3',
+        'dark-surface': '#1C110B',
+        'dark-surface-dim': '#1C110B',
+        'dark-surface-bright': '#45362F',
+        'dark-surface-container-lowest': '#160C06',
+        'dark-surface-container-low': '#251912',
+        'dark-surface-container': '#291D16',
+        'dark-surface-container-high': '#342720',
+        'dark-surface-container-highest': '#40322A',
+        'dark-on-surface': '#F5DED3',
+        'dark-surface-variant': '#584236',
+        'dark-on-surface-variant': '#E0C0B1',
+        'dark-outline': '#A78B7D',
+        'dark-outline-variant': '#584236',
+        'dark-inverse-surface': '#F5DED3',
+        'dark-inverse-on-surface': '#3B2D26',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Englebert"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"DM Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'surface-exit': '150ms',
+        'celebration-pop': '350ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+        'celebration-pop': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+        'celebration-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Englebert&amp;family=Fredoka:wght@400;500;600;700&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- Left Navigation Sidebar (Shared Shell) -->
+    <aside class="hidden lg:flex lg:w-64 lg:flex-col lg:justify-between bg-light-surface-container-lowest border-r-2 border-light-outline-variant p-gutter-lg shrink-0">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark -->
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-10 h-10 rounded-md bg-ivorian-orange flex items-center justify-center border-2 border-b-4 border-light-primary">
+            <span class="material-symbols-outlined text-light-on-primary text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">explore</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display text-headline-sm text-light-on-surface leading-none" data-design-text-token="headline-sm">Ivoire Kids</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Baoulé • Niveau 2</span>
+          </div>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav aria-label="Navigation principale" class="flex flex-col gap-gutter-xs">
+          <a href="#parcours" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Parcours</span>
+          </a>
+          <a href="#peuples" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md bg-light-surface-container border-2 border-light-primary text-light-primary font-label">
+            <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">public</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Peuples &amp; Carte</span>
+          </a>
+          <a href="#vocal" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mic</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Mode Vocal</span>
+          </a>
+          <a href="#recompenses" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">emoji_events</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Récompenses</span>
+          </a>
+          <a href="#profil" class="flex items-center gap-gutter-sm px-gutter-md py-3 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">face</span>
+            <span data-design-text-token="label-lg" class="text-label-lg">Profil d&#39;Aya</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Protected Family / Teacher / Admin Links -->
+      <div class="flex flex-col gap-gutter-xs pt-gutter-md border-t-2 border-light-outline-variant">
+        <a href="#parents" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">family_restroom</span>
+          <span data-design-text-token="label-md" class="text-label-md">Espace Parents</span>
+        </a>
+        <a href="#enseignants" class="flex items-center gap-gutter-sm px-gutter-md py-2 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low font-label">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">school</span>
+          <span data-design-text-token="label-md" class="text-label-md">Enseignants &amp; Admin</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Status Header (Shared Shell) -->
+      <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b-2 border-light-outline-variant px-gutter-lg py-3 flex items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="lg:hidden font-display text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Ivoire Kids</span>
+          <span class="hidden lg:inline font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Carte &amp; Bibliothèque des Peuples</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-md">
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant" title="Série quotidienne">
+            <span class="material-symbols-outlined text-ivorian-orange text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">7 j</span>
+          </div>
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-light-surface-container-low border-2 border-light-outline-variant" title="Points d&#39;expérience">
+            <span class="material-symbols-outlined text-sunny-yellow text-title-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">bolt</span>
+            <span class="font-mono text-mono-md text-light-on-surface tabular-nums" data-design-text-token="mono-md">240 XP</span>
+          </div>
+          <div class="hidden sm:flex items-center gap-gutter-xs px-3 py-1.5 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">face</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Aya • 8–10 ans</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 max-w-6xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg pb-24 lg:pb-gutter-lg">
+
+        <!-- Interactive Map & Cultural Families Hero -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg bg-light-surface-container-lowest border-2 border-light-outline-variant rounded-lg p-gutter-lg items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-sm">
+            <span class="inline-flex items-center gap-1 self-start px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-body-sm" aria-hidden="true">verified</span>
+              Catalogue documenté &amp; vérifié
+            </span>
+            <h1 class="font-display text-display-lg-mobile lg:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">
+              Les peuples de Côte d&#39;Ivoire
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Explore les 4 grandes familles culturelles (Akan, Krou, Mandé, Gur) sur la carte, écoute les langues parlées et découvre les pagnes, danses et contes de chaque communauté.
+            </p>
+            <!-- Cultural Family Filter Tabs -->
+            <div role="tablist" aria-label="Familles culturelles" class="flex flex-wrap gap-gutter-sm pt-gutter-xs">
+              <button type="button" role="tab" aria-selected="true" class="family-tab px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-md" data-family="all">Tous (4 familles)</button>
+              <button type="button" role="tab" aria-selected="false" class="family-tab px-gutter-md py-2 rounded-md bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md" data-family="Akan">Akan</button>
+              <button type="button" role="tab" aria-selected="false" class="family-tab px-gutter-md py-2 rounded-md bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md" data-family="Krou">Krou</button>
+              <button type="button" role="tab" aria-selected="false" class="family-tab px-gutter-md py-2 rounded-md bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md" data-family="Mandé">Mandé</button>
+              <button type="button" role="tab" aria-selected="false" class="family-tab px-gutter-md py-2 rounded-md bg-light-surface-container text-light-on-surface-variant hover:bg-light-surface-container-high font-label text-label-md" data-family="Gur">Gur (Voltaïque)</button>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrB1mnyxwFOBO7HMC_fLm05541mOJXLwhVlwsxoTCNsH-UQMqJnIVHQP50I2N360T5qEQb3oLULDpY6Rkzn1ocMJE3-sNVgOUKy-tDIK8EDIl7ISeCQ--Rp-_4DWiuCn3mITaRv-A0JxNOdkzp79KTqtzcgZRzNCRb4dzjJoJUC7XPCzuT-9JvdRxm7C9xZX_TXnOZATGJhHsAsYq01TkpQDv2VC5jHTsrttW6MtSVp5e_eG1qcEMlXGXNbi1N4" alt="Carte illustrée des régions culturelles de Côte d&#39;Ivoire pour les enfants" class="w-full h-64 object-cover rounded-lg border-2 border-light-outline-variant" data-stitch-original-src="1d8d8ad3de90d000===../../images/ivory_coast_map_kids.jpg">
+          </div>
+        </section>
+
+        <!-- Ethnic Groups Grid -->
+        <section aria-label="Fiches des peuples" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-md">
+
+          <!-- Card 1: Baoulé -->
+          <article data-family="Akan" class="people-card bg-light-surface-container-lowest border-2 border-b-4 border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Groupe Akan</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Publié</span>
+              </div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwvJ0OG6VZsYgBDQNKLNhG3sgJS3_j9DaH_SRmInimWl8cP7Cz4uNYH6Rt47mwxCf3jihsnugERpKRxfOvLLucoIJtpyDL8SN2TUPMSXGN00MjktXbUww4i0GIEyVqhjNqshdm1ai533SPH2neLWJpZMU2o6dC85zMm0DWuAI-5X2tLNTNjcJA3zSseJ-vbTUvmKqG3QiMYRkixRBSXbLkJKwZKOVVEJGyXPfiQWpZb21o8SuXivST" alt="Pagne kita et artisanat baoulé" class="w-full h-36 object-cover rounded-md border border-light-outline-variant" data-stitch-original-src="e7928b1221b36faf===../../images/pagne_kita_craft.jpg">
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Peuple Baoulé</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Centre (Yamoussoukro, Bouaké) • Langue : Baoulé</p>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                Réputé pour le tissage du pagne kita, les masques Goli et l&#39;hospitalité « Akwaba ».
+              </p>
+            </div>
+            <footer class="flex items-center gap-gutter-sm">
+              <button type="button" class="flex-1 py-2.5 px-gutter-md rounded-md bg-light-primary text-light-on-primary border-2 border-b-4 border-light-primary-container font-label text-label-md">
+                Ouvrir la fiche
+              </button>
+              <button type="button" aria-label="Écouter une salutation baoulé" class="w-11 h-11 rounded-md bg-sky-blue text-light-on-primary border-2 border-b-4 border-light-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_up</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 2: Sénoufo -->
+          <article data-family="Gur" class="people-card bg-light-surface-container-lowest border-2 border-b-4 border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-tertiary font-label text-label-sm" data-design-text-token="label-sm">Groupe Gur</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Publié</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Peuple Sénoufo</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Nord (Korhogo, Boundiali) • Langue : Cebaara / Sénoufo</p>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                Célèbre pour les toiles peintes de Fakaha, la musique du balafon et le Poro.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-gutter-xs">
+                <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">Balafon</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">Toiles de Korhogo</span>
+              </div>
+            </div>
+            <footer class="flex items-center gap-gutter-sm">
+              <button type="button" class="flex-1 py-2.5 px-gutter-md rounded-md bg-light-primary text-light-on-primary border-2 border-b-4 border-light-primary-container font-label text-label-md">
+                Ouvrir la fiche
+              </button>
+              <button type="button" aria-label="Écouter une salutation sénoufo" class="w-11 h-11 rounded-md bg-sky-blue text-light-on-primary border-2 border-b-4 border-light-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_up</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 3: Bété -->
+          <article data-family="Krou" class="people-card bg-light-surface-container-lowest border-2 border-b-4 border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-secondary font-label text-label-sm" data-design-text-token="label-sm">Groupe Krou</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Publié</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Peuple Bété</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Centre-Ouest (Gagnoa, Daloa) • Langue : Bété</p>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                Connu pour les danses de réjouissance, le tambour parleur et les contes de la forêt.
+              </p>
+              <div class="flex flex-wrap gap-1.5 pt-gutter-xs">
+                <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">Tambours</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-surface-container-low font-label text-label-sm text-light-on-surface-variant">Contes</span>
+              </div>
+            </div>
+            <footer class="flex items-center gap-gutter-sm">
+              <button type="button" class="flex-1 py-2.5 px-gutter-md rounded-md bg-light-primary text-light-on-primary border-2 border-b-4 border-light-primary-container font-label text-label-md">
+                Ouvrir la fiche
+              </button>
+              <button type="button" aria-label="Écouter une salutation bété" class="w-11 h-11 rounded-md bg-sky-blue text-light-on-primary border-2 border-b-4 border-light-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_up</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 4: Malinké / Dioula -->
+          <article data-family="Mandé" class="people-card bg-light-surface-container-lowest border-2 border-b-4 border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Groupe Mandé</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Publié</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Malinké &amp; Dioula</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Nord-Ouest (Odienné, Kong) • Langue : Dioula / Malinké</p>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                Tradition des griots, de la kora et langue d&#39;échange parlée dans tout le pays.
+              </p>
+            </div>
+            <footer class="flex items-center gap-gutter-sm">
+              <button type="button" class="flex-1 py-2.5 px-gutter-md rounded-md bg-light-primary text-light-on-primary border-2 border-b-4 border-light-primary-container font-label text-label-md">
+                Ouvrir la fiche
+              </button>
+              <button type="button" aria-label="Écouter une salutation dioula" class="w-11 h-11 rounded-md bg-sky-blue text-light-on-primary border-2 border-b-4 border-light-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_up</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 5: Dan (Yacouba) -->
+          <article data-family="Mandé" class="people-card bg-light-surface-container-lowest border-2 border-b-4 border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Groupe Mandé</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Validé</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Peuple Dan (Yacouba)</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Ouest montagneux (Man) • Langue : Dan</p>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                Terre des échassiers, des ponts de lianes et des masques sacrés des montagnes.
+              </p>
+            </div>
+            <footer class="flex items-center gap-gutter-sm">
+              <button type="button" class="flex-1 py-2.5 px-gutter-md rounded-md bg-light-primary text-light-on-primary border-2 border-b-4 border-light-primary-container font-label text-label-md">
+                Ouvrir la fiche
+              </button>
+              <button type="button" aria-label="Écouter une salutation dan" class="w-11 h-11 rounded-md bg-sky-blue text-light-on-primary border-2 border-b-4 border-light-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_up</span>
+              </button>
+            </footer>
+          </article>
+
+          <!-- Card 6: Ébrié (Tchaman) -->
+          <article data-family="Akan" class="people-card bg-light-surface-container-lowest border-2 border-b-4 border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Groupe Akan</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Publié</span>
+              </div>
+              <h2 class="font-title text-title-lg text-light-on-surface" data-design-text-token="title-lg">Peuple Ébrié (Tchaman)</h2>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Lagune Ébrié (Abidjan) • Langue : Ébrié</p>
+              <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                Peuple lagunaire célébrant la fête des générations (Fatchué) et la pêche traditionnelle.
+              </p>
+            </div>
+            <footer class="flex items-center gap-gutter-sm">
+              <button type="button" class="flex-1 py-2.5 px-gutter-md rounded-md bg-light-primary text-light-on-primary border-2 border-b-4 border-light-primary-container font-label text-label-md">
+                Ouvrir la fiche
+              </button>
+              <button type="button" aria-label="Écouter une salutation ébrié" class="w-11 h-11 rounded-md bg-sky-blue text-light-on-primary border-2 border-b-4 border-light-on-surface-variant flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_up</span>
+              </button>
+            </footer>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- Bottom Navigation (Mobile & Tablet) -->
+    <nav aria-label="Navigation mobile" class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-light-surface-container-lowest border-t-2 border-light-outline-variant px-gutter-md py-2 flex items-center justify-around">
+      <a href="#parcours" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">route</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Parcours</span>
+      </a>
+      <a href="#peuples" aria-current="page" class="flex flex-col items-center gap-0.5 text-light-primary">
+        <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">public</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Peuples</span>
+      </a>
+      <a href="#vocal" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">mic</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Vocal</span>
+      </a>
+      <a href="#profil" class="flex flex-col items-center gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">face</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profil</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function() {
+      const tabs = document.querySelectorAll('.family-tab');
+      const cards = document.querySelectorAll('.people-card');
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          const family = tab.dataset.family;
+          tabs.forEach(t => {
+            t.classList.remove('bg-light-primary', 'text-light-on-primary');
+            t.classList.add('bg-light-surface-container', 'text-light-on-surface-variant');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.remove('bg-light-surface-container', 'text-light-on-surface-variant');
+          tab.classList.add('bg-light-primary', 'text-light-on-primary');
+          tab.setAttribute('aria-selected', 'true');
+
+          cards.forEach(card => {
+            if (family === 'all' || card.dataset.family === family) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

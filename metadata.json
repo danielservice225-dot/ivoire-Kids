@@ -1,0 +1,6 @@
+{
+  "name": "Ivoire Kids",
+  "description": "Apprends les langues et découvre les peuples et cultures de Côte d'Ivoire avec Gaston.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
