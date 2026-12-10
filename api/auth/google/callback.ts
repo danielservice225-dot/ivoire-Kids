@@ -8,7 +8,8 @@ function readCookie(req: any, name: string): string {
 }
 
 function finish(res: any, message: string) {
-  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';\n  res.setHeader('Set-Cookie', `ivoire_google_state=; HttpOnly; Path=/api/auth/google; SameSite=Lax; Max-Age=0${secure}`);
+  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';
+  res.setHeader('Set-Cookie', `ivoire_google_state=; HttpOnly; Path=/api/auth/google; SameSite=Lax; Max-Age=0${secure}`);
   return res.redirect(302, '/?authError=' + encodeURIComponent(message));
 }
 
