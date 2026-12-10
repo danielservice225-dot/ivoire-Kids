@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { Peuple, UserProgress } from '../types/ivoire';
-import { getPeoplePath, PEOPLE_PATH_SOURCE_LINKS } from '../data/peopleLearningPaths';
+import { getPeoplePath, PEOPLE_PATH_SOURCE_LINKS, PEOPLE_SPECIFIC_SOURCES } from '../data/peopleLearningPaths';
 import { playSuccessChime } from '../utils/audio';
 
 interface Props {
@@ -11,6 +11,7 @@ interface Props {
 
 export const PeopleDailyPath: React.FC<Props> = ({ peuple, progress, onCompleteDay }) => {
   const path = useMemo(() => getPeoplePath(peuple), [peuple]);
+  const sources = [...PEOPLE_PATH_SOURCE_LINKS, ...(PEOPLE_SPECIFIC_SOURCES[peuple.id] || [])];
   const prefix = `people:${peuple.id}:day:`;
   const completed = path.map((_, index) => progress.completedLessonIds.includes(prefix + (index + 1)));
   const nextIndex = completed.findIndex((done) => !done);
@@ -82,8 +83,8 @@ export const PeopleDailyPath: React.FC<Props> = ({ peuple, progress, onCompleteD
 
       <section className="rounded-lg bg-light-surface-container-low p-gutter-lg flex flex-col gap-2">
         <h2 className="font-title text-title-md text-light-on-surface">Sources pour approfondir</h2>
-        <p className="font-body text-body-sm text-light-on-surface-variant">Ces références servent à vérifier les repères généraux. Les détails locaux, les mots et les pratiques doivent être relus par des locuteurs, chercheurs ou représentants des communautés concernées avant publication définitive.</p>
-        <ul className="list-disc pl-5 flex flex-col gap-1">{PEOPLE_PATH_SOURCE_LINKS.map((source) => <li key={source.url}><a className="text-light-primary underline font-body text-body-sm" href={source.url} target="_blank" rel="noreferrer">{source.label}</a></li>)}</ul>
+        <p className="font-body text-body-sm text-light-on-surface-variant">Ces références sont sélectionnées pour le peuple choisi. Elles servent de base de recherche ; les mots, pratiques et récits locaux doivent encore être recoupés avec des locuteurs, chercheurs et personnes des communautés concernées avant publication définitive.</p>
+        <ul className="list-disc pl-5 flex flex-col gap-1">{sources.map((source) => <li key={source.url}><a className="text-light-primary underline font-body text-body-sm" href={source.url} target="_blank" rel="noreferrer">{source.label}</a></li>)}</ul>
       </section>
 
       {showLesson && (
