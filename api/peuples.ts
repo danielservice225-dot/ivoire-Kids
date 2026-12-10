@@ -1,3 +1,4 @@
+import { INITIAL_PEUPLES } from '../src/data/ivoireData';
 import { ensureSchema, getSql, getSessionParentId, methodNotAllowed } from '../lib/server/db';
 
 export default async function handler(req: any, res: any) {
@@ -6,7 +7,12 @@ export default async function handler(req: any, res: any) {
     const sql = getSql();
     if (req.method === 'GET') {
       const rows = await sql`SELECT data FROM cultural_peuples WHERE id = 'catalog' LIMIT 1`;
-      return res.status(200).json({ peuples: rows[0]?.data || null });
+      if (rows.length) return res.status(200).json({ peuples: rows[0].data });
+      await sql`INSERT INTO cultural_peuples (id, data, updated_at)
+        VALUES ('catalog', ${JSON.stringify(INITIAL_PEUPLES)}::jsonb, NOW())
+        ON CONFLICT (id) DO NOTHING`;
+      const seeded = await sql`SELECT data FROM cultural_peuples WHERE id = 'catalog' LIMIT 1`;
+      return res.status(200).json({ peuples: seeded[0]?.data || INITIAL_PEUPLES });
     }
     if (req.method === 'PUT') {
       const parentId = await getSessionParentId(req);
