@@ -229,11 +229,14 @@ export default function App() {
 
   const handleStartCourseFromPeuple = (language: LanguageId) => {
     const langLessons = getLessonsForLanguage(language);
+    const nextLesson = langLessons.find((lesson) =>
+      !progress.completedLessonIds.includes(`${language}:${lesson.id}`)
+    ) || langLessons[0];
     setProgress((prev) => ({
       ...prev,
       selectedLanguage: language,
     }));
-    setActiveLesson(langLessons[1] || langLessons[0]);
+    setActiveLesson(nextLesson);
     setView('lecon');
   };
 
