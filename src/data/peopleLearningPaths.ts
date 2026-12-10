@@ -21,7 +21,7 @@ const baseDays: PeoplePathDay[] = [
   { title: 'Histoire et lieux de mémoire', theme: 'Repères historiques', objective: 'Distinguer les faits historiques, les récits et les hypothèses.', discovery: `Cette journée ouvre une enquête sur ${historyFocus}. Les dates, les événements et les personnages seront ajoutés uniquement lorsqu’ils sont corroborés par des documents historiques ou des témoignages attribués.`, activity: 'Choisis un lieu de mémoire lié à cette histoire. Avec un adulte, cherche une deuxième source indépendante qui confirme les informations.', question: 'Comment vérifier une information historique ?', choices: ['La comparer à plusieurs sources fiables', 'La répéter parce qu’elle est populaire', 'La publier sans vérifier'], answer: 'La comparer à plusieurs sources fiables' },
   { title: 'Je révise et je raconte', theme: 'Révision et partage', objective: 'Relier les découvertes et expliquer ce qui reste à vérifier.', discovery: `Tu as exploré ${name}, sa région, la langue, la mémoire familiale, les arts, les musiques et les repères historiques. Une bonne découverte culturelle distingue toujours les faits documentés des éléments encore à confirmer.`, activity: 'Prépare une mini-présentation de trois choses apprises et d’une question que tu aimerais poser à un locuteur, un artisan ou un historien.', question: 'Que doit faire Ivoire Kids avec une information culturelle non vérifiée ?', choices: ['La signaler comme à vérifier', 'La présenter comme un fait certain', 'La transformer en tradition inventée'], answer: 'La signaler comme à vérifier' },
 ];
-const extraTopics: [string, string, string, string][] = [
+const extraTopics: PeoplePathDay[] = ([
   ['Les noms des lieux', 'Géographie locale', 'Repérer les noms des quartiers, villages et cours d’eau.', 'Avec un adulte, note trois noms de lieux et demande leur origine.'],
   ['Les aliments du quotidien', 'Cuisine et alimentation', 'Découvrir les aliments et les façons de les préparer dans différentes familles.', 'Dessine un repas de ta famille et demande qui t’a appris à le préparer.'],
   ['Les plantes et les paysages', 'Environnement', 'Observer les plantes, les saisons et les paysages autour des lieux de vie.', 'Dessine une plante locale et demande son nom à une personne qui la connaît.'],
@@ -43,7 +43,7 @@ const extraTopics: [string, string, string, string][] = [
   ['Préparer une petite exposition', 'Création', 'Organiser les découvertes avec leurs sources et leurs auteurs.', 'Choisis un objet, une photo autorisée ou un dessin et écris sa provenance.'],
   ['Les échanges entre communautés', 'Rencontres et échanges', 'Découvrir comment les peuples se rencontrent et partagent des expériences sans perdre leurs particularités.', 'Avec un adulte, trouve un exemple documenté de rencontre ou d’échange entre communautés.'],
   ['Présenter et transmettre', 'Bilan', 'Partager ses apprentissages sans parler à la place de toute une communauté.', 'Présente trois découvertes, cite tes sources et indique une question qui reste ouverte.'],
-].map(([title, theme, objective, activity], index) => ({
+] as [string, string, string, string][]).map(([title, theme, objective, activity], index) => ({
   title, theme, objective,
   discovery: `Enquête ${index + 8} du parcours ${name} : cette étape invite à recueillir des informations locales. Les exemples, noms et significations doivent être confirmés par les personnes concernées et recoupés avec des sources fiables avant d’être présentés comme des faits.`,
   activity,
