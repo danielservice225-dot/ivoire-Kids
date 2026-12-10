@@ -144,13 +144,14 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           </div>
 
           <div className="grid grid-cols-1 gap-gutter-sm">
-            {LANG_OPTIONS.map((lang) => {
-              const isSelected = selectedLang === lang.id;
+            {INITIAL_PEUPLES.map((peuple) => {
+              const isSelected = selectedPeupleId === peuple.id;
               return (
                 <button
-                  key={lang.id}
+                  key={peuple.id}
                   type="button"
                   onClick={() => handleSelectPeuple(peuple.id)}
+                  aria-pressed={isSelected}
                   className={`w-full flex items-center justify-between p-gutter-md rounded-lg border-2 border-b-4 text-left transition-transform duration-150 active:translate-y-0.5 cursor-pointer ${
                     isSelected
                       ? 'bg-light-surface-container border-light-primary'
@@ -158,30 +159,17 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                   }`}
                 >
                   <div className="flex items-center gap-gutter-md">
-                    <div className={`w-12 h-12 rounded-md flex items-center justify-center shrink-0 $bg-light-surface-container text-light-primary`}>
-                      <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
-                        groups
-                      </span>
+                    <div className="w-12 h-12 rounded-md flex items-center justify-center shrink-0 bg-light-surface-container text-light-primary">
+                      <span className="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
                     </div>
                     <div className="flex flex-col">
-                      <span className="font-title text-title-lg text-light-on-surface">
-                        {peuple.name}
-                      </span>
-                      <span className="font-body text-body-sm text-light-on-surface-variant">
-                        {peuple.family} • {peuple.regionShort} • {peuple.language}
-                      </span>
+                      <span className="font-title text-title-lg text-light-on-surface">{peuple.name}</span>
+                      <span className="font-body text-body-sm text-light-on-surface-variant">{peuple.family} • {peuple.regionShort} • {peuple.language}</span>
                     </div>
                   </div>
-                  <span
-                    className={`material-symbols-outlined text-headline-md shrink-0 ${
-                      isSelected
-                        ? 'material-symbols-filled text-light-primary'
-                        : 'text-light-on-surface-variant'
-                    }`}
-                    aria-hidden="true"
-                  >
-                    {isSelected ? 'check_circle' : 'arrow_forward_ios'}
-                  </span>
+                  <span className={`material-symbols-outlined text-headline-md shrink-0 ${
+                    isSelected ? 'material-symbols-filled text-light-primary' : 'text-light-on-surface-variant'
+                  }`} aria-hidden="true">{isSelected ? 'check_circle' : 'arrow_forward_ios'}</span>
                 </button>
               );
             })}
