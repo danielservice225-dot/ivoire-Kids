@@ -121,7 +121,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
               Akwaba ! Prêt à explorer ?
             </h1>
             <p className="font-body text-body-md text-light-on-surface-variant text-pretty">
-              Nos langues, nos cultures, notre fierté ! Choisis ton âge et ta première langue.
+              Nos langues, nos cultures, notre fierté ! Choisis ton âge et le peuple que tu souhaites découvrir.
             </p>
           </div>
         </section>
@@ -175,10 +175,10 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
         <section className="flex flex-col gap-gutter-sm">
           <div className="flex items-center justify-between">
             <h2 className="font-headline text-headline-sm text-light-on-surface">
-              2. Choisis ta première langue
+              2. Choisis ton premier peuple et sa langue
             </h2>
             <span className="font-label text-label-sm text-light-secondary">
-              Audio natif inclus
+              Langue & culture
             </span>
           </div>
 
@@ -236,7 +236,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary border-2 border-b-4 border-light-primary-container font-label transition-transform duration-150 hover:brightness-110 active:translate-y-0.5 active:border-b-2 cursor-pointer"
         >
           <span className="text-label-lg font-label">
-            C'est parti en {selectedLang} !
+            Découvrir le peuple {selectedLang} !
           </span>
           <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
             arrow_forward
