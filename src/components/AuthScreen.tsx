@@ -1,0 +1,71 @@
+import React, { useState } from 'react';
+
+type AuthParent = { id: string; fullName: string; email: string; role: string };
+
+interface AuthScreenProps {
+  onAuthenticated: (parent: AuthParent) => void;
+}
+
+export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
+  const [mode, setMode] = useState<'register' | 'login'>('register');
+  const [fullName, setFullName] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState('');
+
+  const submit = async (event: React.FormEvent) => {
+    event.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      const response = await fetch(`/api/auth/${mode}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        body: JSON.stringify({ fullName, email, password }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Une erreur est survenue.');
+      onAuthenticated(data.parent as AuthParent);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Connexion impossible. Réessaie.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <main className="min-h-screen bg-light-surface text-light-on-surface flex items-center justify-center px-4 py-10">
+      <section className="w-full max-w-md rounded-2xl border border-light-outline-variant bg-light-surface-container-lowest p-6 shadow-sm">
+        <div className="mb-6 text-center">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-xl bg-ivorian-orange text-white text-2xl font-bold">IK</div>
+          <h1 className="font-display text-3xl">Ivoire Kids</h1>
+          <p className="mt-2 text-sm text-light-on-surface-variant">Un espace sécurisé pour accompagner l’apprentissage de votre enfant.</p>
+        </div>
+        <div className="mb-5 grid grid-cols-2 rounded-lg bg-light-surface-container p-1">
+          <button type="button" onClick={() => { setMode('register'); setError(''); }} className={`rounded-md px-3 py-2 text-sm font-semibold ${mode === 'register' ? 'bg-white shadow-sm' : ''}`}>Créer un compte</button>
+          <button type="button" onClick={() => { setMode('login'); setError(''); }} className={`rounded-md px-3 py-2 text-sm font-semibold ${mode === 'login' ? 'bg-white shadow-sm' : ''}`}>Se connecter</button>
+        </div>
+        <form onSubmit={submit} className="space-y-4">
+          {mode === 'register' && (
+            <label className="block text-sm font-medium">Nom du parent
+              <input value={fullName} onChange={e => setFullName(e.target.value)} autoComplete="name" required minLength={2} maxLength={100} className="mt-1 w-full rounded-lg border border-light-outline-variant bg-white px-3 py-3 outline-none focus:ring-2 focus:ring-light-primary" placeholder="Votre nom complet" />
+            </label>
+          )}
+          <label className="block text-sm font-medium">Adresse e-mail
+            <input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" required maxLength={254} className="mt-1 w-full rounded-lg border border-light-outline-variant bg-white px-3 py-3 outline-none focus:ring-2 focus:ring-light-primary" placeholder="parent@exemple.com" />
+          </label>
+          <label className="block text-sm font-medium">Mot de passe
+            <input type="password" value={password} onChange={e => setPassword(e.target.value)} autoComplete={mode === 'register' ? 'new-password' : 'current-password'} required minLength={mode === 'register' ? 10 : 1} className="mt-1 w-full rounded-lg border border-light-outline-variant bg-white px-3 py-3 outline-none focus:ring-2 focus:ring-light-primary" placeholder={mode === 'register' ? '10 caractères minimum' : 'Votre mot de passe'} />
+          </label>
+          {error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">{error}</p>}
+          <button disabled={busy} type="submit" className="w-full rounded-lg bg-light-primary px-4 py-3 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-60">
+            {busy ? 'Patientez…' : mode === 'register' ? 'Créer mon compte parent' : 'Se connecter'}
+          </button>
+        </form>
+        <p className="mt-4 text-center text-xs text-light-on-surface-variant">Les données du compte sont enregistrées de manière sécurisée sur le serveur.</p>
+      </section>
+    </main>
+  );
+};
