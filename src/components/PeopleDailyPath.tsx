@@ -38,11 +38,11 @@ export const PeopleDailyPath: React.FC<Props> = ({ peuple, progress, onCompleteD
   return (
     <main className="flex-1 max-w-6xl w-full mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg pb-24">
       <section className="bg-light-primary text-light-on-primary rounded-lg p-gutter-lg border-2 border-b-4 border-light-primary-container flex flex-col gap-gutter-sm">
-        <span className="font-label text-label-sm uppercase tracking-wider text-light-on-primary-container">Parcours culturel personnel • ${peuple.family}</span>
-        <h1 className="font-display text-display-lg-mobile lg:text-headline-lg">À la découverte du peuple ${peuple.name.replace(/^Peuple /, '')}</h1>
+        <span className="font-label text-label-sm uppercase tracking-wider text-light-on-primary-container">Parcours culturel personnel • {peuple.family}</span>
+        <h1 className="font-display text-display-lg-mobile lg:text-headline-lg">À la découverte du peuple {peuple.name.replace(/^Peuple /, '')}</h1>
         <p className="font-body text-body-md text-light-on-primary-container">Tu gardes ce peuple comme fil conducteur. Chaque journée apporte une nouvelle découverte, sans te faire changer de peuple automatiquement.</p>
         <div className="flex items-center justify-between gap-3">
-          <span className="font-label text-label-sm">Progression : ${completed.filter(Boolean).length} / ${path.length} étapes</span>
+          <span className="font-label text-label-sm">Progression : {completed.filter(Boolean).length} / {path.length} étapes</span>
           <span className="font-label text-label-sm">+20 XP par jour</span>
         </div>
         <div className="h-3 rounded-full bg-light-on-primary/20 overflow-hidden"><div className="h-full bg-light-on-primary transition-all" style={{ width: `${completed.filter(Boolean).length / path.length * 100}%` }} /></div>
@@ -50,18 +50,18 @@ export const PeopleDailyPath: React.FC<Props> = ({ peuple, progress, onCompleteD
 
       <section className="bg-light-surface-container-lowest border-2 border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
         <div className="flex items-center justify-between gap-2">
-          <div><span className="font-label text-label-sm text-light-secondary">Ton étape actuelle</span><h2 className="font-title text-title-lg text-light-on-surface">Jour ${currentIndex + 1} — ${day.title}</h2></div>
+          <div><span className="font-label text-label-sm text-light-secondary">Ton étape actuelle</span><h2 className="font-title text-title-lg text-light-on-surface">Jour {currentIndex + 1} — {day.title}</h2></div>
           <span className="material-symbols-outlined text-headline-lg text-light-primary">auto_stories</span>
         </div>
-        <p className="font-label text-label-sm text-light-secondary">${day.theme}</p>
-        <p className="font-body text-body-md text-light-on-surface-variant">${day.objective}</p>
+        <p className="font-label text-label-sm text-light-secondary">{day.theme}</p>
+        <p className="font-body text-body-md text-light-on-surface-variant">{day.objective}</p>
         <div className="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-2">
           <h3 className="font-title text-title-md text-light-on-surface">La découverte de Gaston</h3>
-          <p className="font-body text-body-md text-light-on-surface">${day.discovery}</p>
+          <p className="font-body text-body-md text-light-on-surface">{day.discovery}</p>
         </div>
         <div className="rounded-md border border-light-outline-variant p-gutter-md">
           <h3 className="font-title text-title-md text-light-on-surface">Ta mission</h3>
-          <p className="font-body text-body-md text-light-on-surface-variant">${day.activity}</p>
+          <p className="font-body text-body-md text-light-on-surface-variant">{day.activity}</p>
         </div>
         {alreadyLearnedToday && !completed[currentIndex] && <p className="font-label text-label-sm text-light-secondary">Tu as déjà validé une étape aujourd’hui. Reviens demain pour la suite de ton parcours.</p>}
         {allDone && <p className="font-label text-label-sm text-light-secondary">Bravo ! Tu as terminé ce premier cycle. Un nouveau cycle de 7 jours sera préparé après validation éditoriale.</p>}
