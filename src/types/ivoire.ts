@@ -126,6 +126,9 @@ export interface UserProgress {
   name: string;
   ageGroup: AgeGroup;
   selectedLanguage: LanguageId;
+  selectedPeupleId: string;
+  lastDailyLessonDate?: string;
+  lastDailyPeupleId?: string;
   streakDays: number;
   totalXp: number;
   dailyXp: number;
