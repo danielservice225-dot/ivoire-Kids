@@ -193,4 +193,4 @@ export const PEOPLE_SPECIFIC_SOURCES: Record<string, { label: string; url: strin
 };
 
 export const getPeoplePath = (peuple: Peuple): PeoplePathDay[] =>
-  PEOPLE_LEARNING_PATHS[peuple.id] || sharedDays(peuple.name, peuple.region, peuple.family, peuple.language, peuple.craft, peuple.music, 'les histoires locales à documenter', 'Les informations de cette fiche doivent être recherchées et validées avec des sources fiables.');
+  PEOPLE_LEARNING_PATHS[peuple.id] || sharedDays(peuple.id, peuple.name, peuple.region, peuple.family, peuple.language, peuple.craft, peuple.music, 'les histoires locales à documenter', 'Les informations de cette fiche doivent être recherchées et validées avec des sources fiables.');
