@@ -119,8 +119,9 @@ export const DashboardPath: React.FC<DashboardPathProps> = ({
             )}
             <button
               type="button"
-              onClick={() => onStartLesson(lesson2)}
-              className={`w-24 h-24 rounded-full border-4 flex items-center justify-center transition-transform duration-150 hover:scale-105 active:translate-y-0.5 cursor-pointer ${
+              disabled={!l1Done}
+              onClick={() => l1Done && onStartLesson(lesson2)}
+              className={`w-24 h-24 rounded-full border-4 flex items-center justify-center transition-transform duration-150 hover:scale-105 active:translate-y-0.5 ${!l1Done ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'} ${
                 l2Done
                   ? 'bg-light-secondary text-light-on-secondary border-light-on-secondary-container'
                   : 'bg-light-primary text-light-on-primary border-light-primary-container ring-4 ring-light-surface-variant'
@@ -143,8 +144,9 @@ export const DashboardPath: React.FC<DashboardPathProps> = ({
           <div className="flex flex-col items-center gap-gutter-xs sm:-translate-x-10">
             <button
               type="button"
-              onClick={() => onStartLesson(lesson3)}
-              className={`w-20 h-20 rounded-full border-4 flex items-center justify-center transition-transform duration-150 hover:scale-105 active:translate-y-0.5 cursor-pointer ${
+              disabled={!l2Done}
+              onClick={() => l2Done && onStartLesson(lesson3)}
+              className={`w-20 h-20 rounded-full border-4 flex items-center justify-center transition-transform duration-150 hover:scale-105 active:translate-y-0.5 ${!l2Done ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'} ${
                 l3Done
                   ? 'bg-light-secondary text-light-on-secondary border-light-on-secondary-container'
                   : 'bg-light-tertiary text-light-on-tertiary border-light-tertiary-container'
