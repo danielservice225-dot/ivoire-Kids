@@ -80,7 +80,7 @@ export const PeupleDetailSheet: React.FC<PeupleDetailSheetProps> = ({
                 <span className="material-symbols-outlined text-body-sm" aria-hidden="true">
                   verified
                 </span>
-                {peuple.status === 'PUBLIE' ? 'Publié' : 'Validé'} • Source vérifiée
+                {peuple.status === 'PUBLIE' ? 'Publié' : peuple.status === 'VALIDÉ' ? 'Validé' : peuple.status === 'EN VÉRIFICATION' ? 'En vérification' : 'Brouillon'}
               </span>
             </div>
             <h1 className="font-display text-display-lg-mobile lg:text-headline-lg text-light-on-surface">
