@@ -5,6 +5,7 @@ CREATE TABLE IF NOT EXISTS parents (
   full_name TEXT NOT NULL,
   email TEXT NOT NULL UNIQUE,
   password_hash TEXT NOT NULL,
+  parental_consent_at TIMESTAMPTZ,
   role TEXT NOT NULL DEFAULT 'parent' CHECK (role IN ('parent','admin')),
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
