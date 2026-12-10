@@ -8,7 +8,7 @@ interface OnboardingScreenProps {
   initialAge: AgeGroup;
   initialPeupleId: string;
   onStart: (age: AgeGroup, peupleId: string) => void;
-  onExistingAccount: () => void;
+  onLogout: () => void;
 }
 
 const AGE_OPTIONS: { id: AgeGroup; label: string; desc: string; icon: string; iconColor: string }[] = [
@@ -21,7 +21,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   initialAge,
   initialPeupleId,
   onStart,
-  onExistingAccount,
+  onLogout,
 }) => {
   const [selectedAge, setSelectedAge] = useState<AgeGroup>(initialAge);
   const [selectedPeupleId, setSelectedPeupleId] = useState<string>(initialPeupleId);
@@ -55,7 +55,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
 
         <button
           type="button"
-          onClick={onExistingAccount}
+          onClick={onLogout}
           className="px-gutter-md py-2 rounded-full bg-light-surface-container-lowest border-2 border-light-outline-variant font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           Déjà inscrit
