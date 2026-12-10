@@ -1,5 +1,5 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
-import { ensureSchema, getSql, createSession, setSessionCookie, methodNotAllowed } from '../../../lib/server/db.js';
+import { ensureSchema, getSql, createSession, methodNotAllowed } from '../../../lib/server/db.js';
 
 const googleKeys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
 
@@ -8,7 +8,7 @@ function readCookie(req: any, name: string): string {
 }
 
 function finish(res: any, message: string) {
-  res.setHeader('Set-Cookie', 'ivoire_google_state=; HttpOnly; Path=/api/auth/google; SameSite=Lax; Max-Age=0; Secure');
+  const secure = process.env.NODE_ENV === 'production' ? '; Secure' : '';\n  res.setHeader('Set-Cookie', `ivoire_google_state=; HttpOnly; Path=/api/auth/google; SameSite=Lax; Max-Age=0${secure}`);
   return res.redirect(302, '/?authError=' + encodeURIComponent(message));
 }
 
