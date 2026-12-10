@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AppShell } from './components/AppShell';
-import { DashboardPath } from './components/DashboardPath';
+import { PeopleDailyPath } from './components/PeopleDailyPath';
 import { InteractiveLesson } from './components/InteractiveLesson';
 import { OnboardingScreen } from './components/OnboardingScreen';
 import { ParentsAdminSpace } from './components/ParentsAdminSpace';
@@ -33,7 +33,8 @@ export default function App() {
         const migratedIds = parsed.completedLessonIds.map((id) =>
           id.startsWith('game:') || id.includes(':') ? id : `${parsed.selectedLanguage}:${id}`
         );
-        return { ...parsed, completedLessonIds: migratedIds };
+        const legacyPeuple = INITIAL_PEUPLES.find((peuple) => peuple.languageId === parsed.selectedLanguage) || INITIAL_PEUPLES[0];
+        return { ...parsed, selectedPeupleId: parsed.selectedPeupleId || legacyPeuple.id, completedLessonIds: migratedIds };
       }
     } catch {
       // Ignore storage error
@@ -83,11 +84,13 @@ export default function App() {
     [peuples, selectedPeupleId]
   );
 
-  const handleOnboardingStart = (age: AgeGroup, lang: LanguageId) => {
+  const handleOnboardingStart = (age: AgeGroup, peupleId: string) => {
+    const chosenPeuple = INITIAL_PEUPLES.find((peuple) => peuple.id === peupleId) || INITIAL_PEUPLES[0];
     setProgress((prev) => ({
       ...prev,
       ageGroup: age,
-      selectedLanguage: lang,
+      selectedLanguage: chosenPeuple.languageId,
+      selectedPeupleId: chosenPeuple.id,
       onboarded: true,
     }));
     setView('parcours');
@@ -116,6 +119,24 @@ export default function App() {
       return;
     }
     setView(target);
+  };
+
+  const handlePeopleDayComplete = (peupleId: string, day: number, xp: number) => {
+    const today = new Date().toLocaleDateString('en-CA');
+    const progressId = `people:${peupleId}:day:${day}`;
+    setProgress((prev) => {
+      if (prev.completedLessonIds.includes(progressId) || (prev.lastDailyLessonDate === today && prev.lastDailyPeupleId === peupleId)) return prev;
+      return {
+        ...prev,
+        selectedPeupleId: peupleId,
+        lastDailyLessonDate: today,
+        lastDailyPeupleId: peupleId,
+        totalXp: prev.totalXp + xp,
+        dailyXp: prev.dailyXp + xp,
+        completedLessonIds: [...prev.completedLessonIds, progressId],
+        history: [{ id: `h-people-${Date.now()}`, title: `Jour ${day} du parcours ${peupleId}`, meta: `Aujourd’hui • Découverte culturelle`, xp }, ...prev.history.slice(0, 8)],
+      };
+    });
   };
 
   const handleLessonComplete = (xpEarned: number, spokenCount: number) => {
@@ -223,17 +244,10 @@ export default function App() {
     setView('peuple-detail');
   };
 
-  const handleStartCourseFromPeuple = (language: LanguageId) => {
-    const langLessons = getLessonsForLanguage(language);
-    const nextLesson = langLessons.find((lesson) =>
-      !progress.completedLessonIds.includes(`${language}:${lesson.id}`)
-    ) || langLessons[0];
-    setProgress((prev) => ({
-      ...prev,
-      selectedLanguage: language,
-    }));
-    setActiveLesson(nextLesson);
-    setView('lecon');
+  const handleStartCourseFromPeuple = (peupleId: string) => {
+    const chosenPeuple = peuples.find((peuple) => peuple.id === peupleId) || INITIAL_PEUPLES[0];
+    setProgress((prev) => ({ ...prev, selectedPeupleId: chosenPeuple.id, selectedLanguage: chosenPeuple.languageId }));
+    setView('parcours');
   };
 
   const handleUpdatePeupleStatus = (id: string, status: EditorialStatus) => {
@@ -266,7 +280,7 @@ export default function App() {
     return (
       <OnboardingScreen
         initialAge={progress.ageGroup}
-        initialLang={progress.selectedLanguage}
+        initialPeupleId={progress.selectedPeupleId || 'baoule'}
         onStart={handleOnboardingStart}
         onExistingAccount={handleExistingAccount}
       />
@@ -325,12 +339,10 @@ export default function App() {
           {progress.ageGroup === '5-7' && (
             <PlayfulLearningHub ageGroup={progress.ageGroup} progress={progress} onCompleteGame={handleGameComplete} />
           )}
-          <DashboardPath
+          <PeopleDailyPath
+            peuple={peuples.find((peuple) => peuple.id === progress.selectedPeupleId) || INITIAL_PEUPLES[0]}
             progress={progress}
-            lessons={lessons}
-            onStartLesson={handleStartLesson}
-            onClaimChest={handleClaimChest}
-            onNavigate={handleNavigate}
+            onCompleteDay={handlePeopleDayComplete}
           />
           {progress.ageGroup !== '5-7' && (
             <PlayfulLearningHub ageGroup={progress.ageGroup} progress={progress} onCompleteGame={handleGameComplete} />
