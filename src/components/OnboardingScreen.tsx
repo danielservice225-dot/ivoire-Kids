@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
 import { ASSETS } from '../data/ivoireData';
-import { AgeGroup, LanguageId } from '../types/ivoire';
+import { AgeGroup } from '../types/ivoire';
+import { INITIAL_PEUPLES } from '../data/ivoireData';
 import { speakWord } from '../utils/audio';
 
 interface OnboardingScreenProps {
   initialAge: AgeGroup;
-  initialLang: LanguageId;
-  onStart: (age: AgeGroup, lang: LanguageId) => void;
+  initialPeupleId: string;
+  onStart: (age: AgeGroup, peupleId: string) => void;
   onExistingAccount: () => void;
 }
 
@@ -16,60 +17,20 @@ const AGE_OPTIONS: { id: AgeGroup; label: string; desc: string; icon: string; ic
   { id: '11-12', label: '11–12+ ans', desc: 'Culture & histoire', icon: 'auto_stories', iconColor: 'text-soft-violet' },
 ];
 
-const LANG_OPTIONS: {
-  id: LanguageId;
-  title: string;
-  subtitle: string;
-  greeting: string;
-  icon: string;
-  bgClass: string;
-}[] = [
-  {
-    id: 'Baoulé',
-    title: 'Baoulé',
-    subtitle: 'Groupe Akan • Centre • « Akwaba »',
-    greeting: 'Akwaba',
-    icon: 'record_voice_over',
-    bgClass: 'bg-light-primary text-light-on-primary',
-  },
-  {
-    id: 'Dioula',
-    title: 'Dioula',
-    subtitle: 'Groupe Mandé • Nord & échanges • « I ni ce »',
-    greeting: 'I ni tché',
-    icon: 'graphic_eq',
-    bgClass: 'bg-light-secondary text-light-on-secondary',
-  },
-  {
-    id: 'Bété',
-    title: 'Bété',
-    subtitle: 'Groupe Krou • Centre-Ouest • « Aïyo »',
-    greeting: 'Aïyo',
-    icon: 'music_note',
-    bgClass: 'bg-light-tertiary text-light-on-tertiary',
-  },
-  {
-    id: 'Sénoufo',
-    title: 'Sénoufo (Cebaara)',
-    subtitle: 'Groupe Gur • Nord (Korhogo)',
-    greeting: 'Fô',
-    icon: 'wb_sunny',
-    bgClass: 'bg-sky-blue text-light-on-primary',
-  },
-];
-
 export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   initialAge,
-  initialLang,
+  initialPeupleId,
   onStart,
   onExistingAccount,
 }) => {
   const [selectedAge, setSelectedAge] = useState<AgeGroup>(initialAge);
-  const [selectedLang, setSelectedLang] = useState<LanguageId>(initialLang);
+  const [selectedPeupleId, setSelectedPeupleId] = useState<string>(initialPeupleId);
+  const selectedPeuple = INITIAL_PEUPLES.find((peuple) => peuple.id === selectedPeupleId) || INITIAL_PEUPLES[0];
 
-  const handleSelectLang = (lang: (typeof LANG_OPTIONS)[number]) => {
-    setSelectedLang(lang.id);
-    speakWord(lang.greeting);
+  const handleSelectPeuple = (peupleId: string) => {
+    setSelectedPeupleId(peupleId);
+    const peuple = INITIAL_PEUPLES.find((item) => item.id === peupleId);
+    if (peuple) speakWord(peuple.greeting);
   };
 
   return (
@@ -189,7 +150,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                 <button
                   key={lang.id}
                   type="button"
-                  onClick={() => handleSelectLang(lang)}
+                  onClick={() => handleSelectPeuple(peuple.id)}
                   className={`w-full flex items-center justify-between p-gutter-md rounded-lg border-2 border-b-4 text-left transition-transform duration-150 active:translate-y-0.5 cursor-pointer ${
                     isSelected
                       ? 'bg-light-surface-container border-light-primary'
@@ -197,17 +158,17 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
                   }`}
                 >
                   <div className="flex items-center gap-gutter-md">
-                    <div className={`w-12 h-12 rounded-md flex items-center justify-center shrink-0 ${lang.bgClass}`}>
+                    <div className={`w-12 h-12 rounded-md flex items-center justify-center shrink-0 $bg-light-surface-container text-light-primary`}>
                       <span className="material-symbols-outlined text-headline-md" aria-hidden="true">
-                        {lang.icon}
+                        groups
                       </span>
                     </div>
                     <div className="flex flex-col">
                       <span className="font-title text-title-lg text-light-on-surface">
-                        {lang.title}
+                        {peuple.name}
                       </span>
                       <span className="font-body text-body-sm text-light-on-surface-variant">
-                        {lang.subtitle}
+                        {peuple.family} • {peuple.regionShort} • {peuple.language}
                       </span>
                     </div>
                   </div>
@@ -232,11 +193,11 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
       <footer className="flex flex-col gap-gutter-sm pt-gutter-sm">
         <button
           type="button"
-          onClick={() => onStart(selectedAge, selectedLang)}
+          onClick={() => onStart(selectedAge, selectedPeupleId)}
           className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary border-2 border-b-4 border-light-primary-container font-label transition-transform duration-150 hover:brightness-110 active:translate-y-0.5 active:border-b-2 cursor-pointer"
         >
           <span className="text-label-lg font-label">
-            Découvrir le peuple {selectedLang} !
+            Découvrir le peuple {selectedPeuple.name.replace(/^Peuple /, '')} !
           </span>
           <span className="material-symbols-outlined text-title-lg" aria-hidden="true">
             arrow_forward
