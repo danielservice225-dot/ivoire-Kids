@@ -144,11 +144,12 @@ export default function App() {
     [peuples, selectedPeupleId]
   );
 
-  const handleOnboardingStart = async (age: AgeGroup, peupleId: string) => {
+  const handleOnboardingStart = async (age: AgeGroup, peupleId: string, avatarId: string) => {
     const chosenPeuple = INITIAL_PEUPLES.find((peuple) => peuple.id === peupleId) || INITIAL_PEUPLES[0];
     const nextProgress = {
       ...progress,
       ageGroup: age,
+      avatarId,
       selectedLanguage: chosenPeuple.languageId,
       selectedPeupleId: chosenPeuple.id,
       onboarded: true,
@@ -408,6 +409,7 @@ export default function App() {
       <OnboardingScreen
         initialAge={progress.ageGroup}
         initialPeupleId={progress.selectedPeupleId || 'baoule'}
+        initialAvatarId={progress.avatarId || 'aya'}
         onStart={handleOnboardingStart}
         onLogout={handleLogout}
       />
@@ -493,6 +495,7 @@ export default function App() {
         <ProfileBadgesGaston
           progress={progress}
           onSelectOutfit={handleSelectOutfit}
+          onSelectAvatar={(avatarId) => setProgress((prev) => ({ ...prev, avatarId }))}
           onUpdateName={handleUpdateName}
           onChangeLanguageOrAge={() => setView('onboarding')}
         />
