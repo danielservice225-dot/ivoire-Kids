@@ -1034,6 +1034,7 @@ export const INITIAL_PROGRESS: UserProgress = {
   name: 'Aya Kouadio',
   ageGroup: '8-10',
   selectedLanguage: 'Baoulé',
+  selectedPeupleId: 'baoule',
   streakDays: 7,
   totalXp: 240,
   dailyXp: 30,
