@@ -1,4 +1,4 @@
-import { ensureSchema, getSql, getSessionParentId, methodNotAllowed } from './_lib/db';
+import { ensureSchema, getSql, getSessionParentId, methodNotAllowed } from '../lib/server/db';
 
 export default async function handler(req: any, res: any) {
   const parentId = await getSessionParentId(req);
