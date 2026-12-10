@@ -72,5 +72,42 @@ export const PEOPLE_PATH_SOURCE_LINKS = [
   { label: 'IRD – Savoirs et savoir-faire locaux', url: 'https://www.editions.ird.fr/open_access_download/1393/829' },
 ];
 
+export const PEOPLE_SPECIFIC_SOURCES: Record<string, { label: string; url: string }[]> = {
+  baoule: [
+    { label: 'IRD – Géographie historique du pays baoulé', url: 'https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_5/b_fdi_16-17/22668.pdf' },
+    { label: 'Culture.ci – Masques et danses (Goli)', url: 'https://culture.ci/patrimoine/masques-et-danses/' },
+  ],
+  senoufo: [
+    { label: 'Senang – Portail du patrimoine sénoufo', url: 'https://senoufo.org/fr' },
+    { label: 'Revue-IRS – Vêtement à peinture de Fakaha', url: 'https://revue-irs.com/index.php/home/article/view/724' },
+    { label: 'Culture.ci – Savoir-faire et toiles de Korhogo', url: 'https://culture.ci/patrimoine/savoir-faire/' },
+  ],
+  bete: [
+    { label: 'IRD – Ethnicité et histoire chez les Bété', url: 'https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers18-06/00391.pdf' },
+    { label: 'Persée – Denise Paulme, étude des Bété de Daloa', url: 'https://www.persee.fr/doc/jafr_0037-9166_1964_num_34_2_1473' },
+    { label: 'Persée – Étude géographique du pays Bété de Gagnoa', url: 'https://www.persee.fr/doc/rgpso_0035-3221_1943_num_14_2_4509' },
+  ],
+  'malinke-dioula': [
+    { label: 'Présidence – Repères sur les Malinké et les Dioula', url: 'https://www.presidence.ci/la-cote-divoire/notre-patrimoine-2/' },
+    { label: 'Université de Lomé – Peuplement malinké de Boundiali', url: 'https://www.ajol.info/index.php/jrsul/article/view/196643' },
+  ],
+  dan: [
+    { label: 'Culture.ci – Masques et danses Dan', url: 'https://culture.ci/patrimoine/masques-et-danses/' },
+    { label: 'Délégation ivoirienne auprès de l’UNESCO – Repères historiques', url: 'https://unesco.diplomatie.gouv.ci/histoire.php' },
+  ],
+  ebrie: [
+    { label: 'Étude universitaire – Histoire et organisation des générations Tchaman', url: 'https://escholarship.org/content/qt5xq9m6nm/qt5xq9m6nm.pdf' },
+    { label: 'EthniAfrica – Noms et sources sur les Atchan / Kyaman', url: 'https://ethniafrica.com/fr/atlas/peuples/PPL_EBRIE' },
+  ],
+  we: [
+    { label: 'IRD – Mise en place des populations Guéré et Wobé', url: 'https://horizon.documentation.ird.fr/exl-doc/pleins_textes/pleins_textes_4/sci_hum/01552.pdf' },
+    { label: 'Délégation ivoirienne auprès de l’UNESCO – Repères historiques', url: 'https://unesco.diplomatie.gouv.ci/histoire.php' },
+  ],
+  koulango: [
+    { label: 'Étude monographique officielle – District du Zanzan', url: 'https://geo.mab-ci.com/sigadt/etudes_mono/2015/PEMEDCI_ZANZAN_1.%20Rapport%20de%20monographie_VDEF.pdf' },
+    { label: 'IRD – Essai de division régionale en Côte d’Ivoire', url: 'https://horizon.documentation.ird.fr/exl-doc/pleins_textes/divers12-08/13623.pdf' },
+  ],
+};
+
 export const getPeoplePath = (peuple: Peuple): PeoplePathDay[] =>
   PEOPLE_LEARNING_PATHS[peuple.id] || sharedDays(peuple.name, peuple.region, peuple.family, peuple.language, peuple.craft, peuple.music, 'les histoires locales à documenter');
