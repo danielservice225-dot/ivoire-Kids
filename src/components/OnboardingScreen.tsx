@@ -3,11 +3,13 @@ import { ASSETS } from '../data/ivoireData';
 import { AgeGroup } from '../types/ivoire';
 import { INITIAL_PEUPLES } from '../data/ivoireData';
 import { speakWord } from '../utils/audio';
+import { AvatarPicker, ChildAvatarId } from './AvatarPicker';
 
 interface OnboardingScreenProps {
   initialAge: AgeGroup;
   initialPeupleId: string;
-  onStart: (age: AgeGroup, peupleId: string) => void;
+  initialAvatarId?: string;
+  onStart: (age: AgeGroup, peupleId: string, avatarId: ChildAvatarId) => void;
   onLogout: () => void;
 }
 
@@ -20,11 +22,13 @@ const AGE_OPTIONS: { id: AgeGroup; label: string; desc: string; icon: string; ic
 export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
   initialAge,
   initialPeupleId,
+  initialAvatarId = 'aya',
   onStart,
   onLogout,
 }) => {
   const [selectedAge, setSelectedAge] = useState<AgeGroup>(initialAge);
   const [selectedPeupleId, setSelectedPeupleId] = useState<string>(initialPeupleId);
+  const [selectedAvatarId, setSelectedAvatarId] = useState<ChildAvatarId>((initialAvatarId as ChildAvatarId) || 'aya');
   const selectedPeuple = INITIAL_PEUPLES.find((peuple) => peuple.id === selectedPeupleId) || INITIAL_PEUPLES[0];
 
   const handleSelectPeuple = (peupleId: string) => {
@@ -132,11 +136,21 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
           </div>
         </section>
 
-        {/* Step 2: Language Selection */}
+        {/* Step 2: Child avatar */}
+        <section className="flex flex-col gap-gutter-sm">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="font-headline text-headline-sm text-light-on-surface">2. Choisis ton avatar !</h2>
+            <span className="font-label text-label-sm text-light-secondary">Ton personnage</span>
+          </div>
+          <p className="font-body text-body-sm text-light-on-surface-variant">Choisis le compagnon qui te représentera dans Ivoire Kids. Tu pourras le changer plus tard.</p>
+          <AvatarPicker value={selectedAvatarId} onChange={setSelectedAvatarId} />
+        </section>
+
+        {/* Step 3: Language Selection */}
         <section className="flex flex-col gap-gutter-sm">
           <div className="flex items-center justify-between">
             <h2 className="font-headline text-headline-sm text-light-on-surface">
-              2. Choisis ton premier peuple et sa langue
+              3. Choisis ton premier peuple et sa langue
             </h2>
             <span className="font-label text-label-sm text-light-secondary">
               Langue & culture
@@ -181,7 +195,7 @@ export const OnboardingScreen: React.FC<OnboardingScreenProps> = ({
       <footer className="flex flex-col gap-gutter-sm pt-gutter-sm">
         <button
           type="button"
-          onClick={() => onStart(selectedAge, selectedPeupleId)}
+          onClick={() => onStart(selectedAge, selectedPeupleId, selectedAvatarId)}
           className="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-md bg-light-primary text-light-on-primary border-2 border-b-4 border-light-primary-container font-label transition-transform duration-150 hover:brightness-110 active:translate-y-0.5 active:border-b-2 cursor-pointer"
         >
           <span className="text-label-lg font-label">
