@@ -15,11 +15,11 @@ export async function ensureSchema() {
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     full_name TEXT NOT NULL,
     email TEXT NOT NULL UNIQUE,
-    password_hash TEXT NOT NULL,
+    password_hash TEXT,\n    google_sub TEXT UNIQUE,
     role TEXT NOT NULL DEFAULT 'parent' CHECK (role IN ('parent','admin')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`;
-  await sql`ALTER TABLE parents ADD COLUMN IF NOT EXISTS parental_consent_at TIMESTAMPTZ`;
+  await sql`ALTER TABLE parents ADD COLUMN IF NOT EXISTS parental_consent_at TIMESTAMPTZ`;\n  await sql`ALTER TABLE parents ALTER COLUMN password_hash DROP NOT NULL`;\n  await sql`ALTER TABLE parents ADD COLUMN IF NOT EXISTS google_sub TEXT UNIQUE`;
   await sql`CREATE TABLE IF NOT EXISTS children (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     parent_id UUID NOT NULL REFERENCES parents(id) ON DELETE CASCADE,
