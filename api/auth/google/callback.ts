@@ -1,5 +1,5 @@
 import { createRemoteJWKSet, jwtVerify } from 'jose';
-import { ensureSchema, getSql, createSession, methodNotAllowed } from '../../../lib/server/db.js';
+import { ensureSchema, getSql, createSession, setSessionCookie, methodNotAllowed } from '../../../lib/server/db.js';
 
 const googleKeys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
 
@@ -46,9 +46,12 @@ export default async function handler(req: any, res: any) {
     if (!parent) {
       const existing = await sql`SELECT id, full_name, email, role, google_sub FROM parents WHERE email = ${email} LIMIT 1`;
       if (existing.length) {
-        if (existing[0].google_sub && existing[0].google_sub !== googleSub) return finish(res, 'Cette adresse e-mail est déjà associée à un autre compte Google.');
-        rows = await sql`UPDATE parents SET google_sub = ${googleSub} WHERE id = ${existing[0].id} RETURNING id, full_name, email, role`;
-        parent = rows[0] as any;
+        if (existing[0].google_sub === googleSub) {
+          rows = await sql`SELECT id, full_name, email, role FROM parents WHERE id = ${existing[0].id} LIMIT 1`;
+          parent = rows[0] as any;
+        } else {
+          return finish(res, 'Un compte existe déjà avec cette adresse. Connecte-toi avec ton mot de passe avant de demander une association Google sécurisée.');
+        }
       } else {
         if (consentFlag !== '1') return finish(res, 'Pour créer un compte, confirme le consentement parental sur le formulaire d’inscription.');
         rows = await sql`INSERT INTO parents (full_name, email, password_hash, google_sub, parental_consent_at)
@@ -59,8 +62,9 @@ export default async function handler(req: any, res: any) {
     }
     const session = await createSession(parent.id);
     setSessionCookie(res, session);
+    const sessionCookie = res.getHeader('Set-Cookie');
     res.setHeader('Set-Cookie', [
-      `ivoire_session=${session}; HttpOnly; Path=/; SameSite=Lax; Max-Age=604800${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`,
+      sessionCookie,
       `ivoire_google_state=; HttpOnly; Path=/api/auth/google; SameSite=Lax; Max-Age=0${process.env.NODE_ENV === 'production' ? '; Secure' : ''}`,
     ]);
     return res.redirect(302, '/');
