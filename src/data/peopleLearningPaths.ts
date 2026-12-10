@@ -41,6 +41,7 @@ const extraTopics: [string, string, string, string][] = [
   ['Protéger le patrimoine', 'Transmission et respect', 'Comprendre pourquoi certains savoirs doivent être partagés avec précaution.', 'Demande quelles informations peuvent être partagées publiquement et lesquelles ne le peuvent pas.'],
   ['Comparer deux sources', 'Esprit critique', 'Apprendre à comparer un document et un témoignage.', 'Trouve deux sources sur un même sujet avec l’aide d’un adulte et note leurs différences.'],
   ['Préparer une petite exposition', 'Création', 'Organiser les découvertes avec leurs sources et leurs auteurs.', 'Choisis un objet, une photo autorisée ou un dessin et écris sa provenance.'],
+  ['Les échanges entre communautés', 'Rencontres et échanges', 'Découvrir comment les peuples se rencontrent et partagent des expériences sans perdre leurs particularités.', 'Avec un adulte, trouve un exemple documenté de rencontre ou d’échange entre communautés.'],
   ['Présenter et transmettre', 'Bilan', 'Partager ses apprentissages sans parler à la place de toute une communauté.', 'Présente trois découvertes, cite tes sources et indique une question qui reste ouverte.'],
 ].map(([title, theme, objective, activity], index) => ({
   title, theme, objective,
