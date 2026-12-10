@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 
 type AuthParent = { id: string; fullName: string; email: string; role: string };
 interface AuthScreenProps { onAuthenticated: (parent: AuthParent, isNewAccount: boolean) => void; }
@@ -11,6 +11,15 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
   const [parentalConsent, setParentalConsent] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const authError = params.get('authError');
+    if (authError) {
+      setError(authError);
+      window.history.replaceState({}, document.title, window.location.pathname);
+    }
+  }, []);
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault(); setBusy(true); setError('');
