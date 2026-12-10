@@ -56,7 +56,7 @@ export const PlayfulLearningHub: React.FC<PlayfulLearningHubProps> = ({ ageGroup
 
   const isYoungLearner = ageGroup === '5-7';
   const game = ACTIVITIES.find((item) => item.id === activeGame);
-  const questions = useMemo(() => activeGame === 'gaston-count' ? COUNT_QUESTIONS : OBSERVE_QUESTIONS, [activeGame]);
+  const questions = useMemo<Array<{ prompt: string; answer: string; options: string[]; icon?: string; count?: number }>>(() => activeGame === 'gaston-count' ? COUNT_QUESTIONS : OBSERVE_QUESTIONS, [activeGame]);
   const current = questions[round];
 
   const startGame = (id: string) => {
@@ -189,8 +189,8 @@ export const PlayfulLearningHub: React.FC<PlayfulLearningHubProps> = ({ ageGroup
             <h3 className="font-title text-title-lg text-light-on-surface text-center">{current.prompt}</h3>
             {activeGame === 'gaston-count' && (
               <div className="flex justify-center gap-3 py-gutter-sm" aria-label={`${current.count} objets`}>
-                {Array.from({ length: current.count }, (_, index) => (
-                  <span key={index} className="material-symbols-outlined text-display-lg-mobile text-light-primary">{current.icon}</span>
+                {Array.from({ length: current.count ?? 0 }, (_, index) => (
+                  <span key={index} className="material-symbols-outlined text-display-lg-mobile text-light-primary">{current.icon || 'circle'}</span>
                 ))}
               </div>
             )}
