@@ -28,7 +28,13 @@ export default function App() {
   const [progress, setProgress] = useState<UserProgress>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_PROGRESS_KEY);
-      if (saved) return JSON.parse(saved) as UserProgress;
+      if (saved) {
+        const parsed = JSON.parse(saved) as UserProgress;
+        const migratedIds = parsed.completedLessonIds.map((id) =>
+          id.startsWith('game:') || id.includes(':') ? id : `${parsed.selectedLanguage}:${id}`
+        );
+        return { ...parsed, completedLessonIds: migratedIds };
+      }
     } catch {
       // Ignore storage error
     }
