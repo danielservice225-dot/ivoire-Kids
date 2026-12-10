@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { CulturalResearchPanel } from './CulturalResearchPanel';
 import { CulturalFamily, EditorialStatus, LanguageId, ParentalSettings, Peuple, UserProgress } from '../types/ivoire';
 
 interface ParentsAdminSpaceProps {
@@ -195,6 +196,7 @@ export const ParentsAdminSpace: React.FC<ParentsAdminSpaceProps> = ({
         {/* VIEW 1: Administration & Validation Éditoriale */}
         {activeTab === 'admin' && (
           <section className="flex flex-col gap-gutter-lg">
+            <CulturalResearchPanel />
             <div className="flex flex-wrap items-center justify-between gap-gutter-md">
               <div className="flex flex-col gap-gutter-xs">
                 <h1 className="font-display text-display-lg-mobile lg:text-headline-lg text-light-on-surface">
