@@ -11,7 +11,7 @@ export default async function handler(req: any, res: any) {
     const sql = getSql();
     const rows = await sql`SELECT id, full_name, email, role, password_hash FROM parents WHERE email = ${email} LIMIT 1`;
     const parent = rows[0] as any;
-    if (!parent || !(await compare(password, parent.password_hash))) {
+    if (!parent || !parent.password_hash || !(await compare(password, parent.password_hash))) {
       return res.status(401).json({ error: 'Adresse e-mail ou mot de passe incorrect.' });
     }
     const token = await createSession(parent.id);
