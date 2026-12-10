@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { ASSETS } from '../data/ivoireData';
 import { GastonOutfit, UserProgress } from '../types/ivoire';
 import { playWarmTone } from '../utils/audio';
-import { AvatarPicker, CHILD_AVATARS, ChildAvatarId } from './AvatarPicker';
+import { AvatarPicker, ChildAvatar, ChildAvatarId } from './AvatarPicker';
 
 interface ProfileBadgesGastonProps {
   progress: UserProgress;
@@ -55,8 +55,8 @@ export const ProfileBadgesGaston: React.FC<ProfileBadgesGastonProps> = ({
         <article className="lg:col-span-5 bg-light-surface-container-lowest border-2 border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
           <div className="flex items-center justify-between gap-gutter-md">
             <div className="flex items-center gap-gutter-md min-w-0">
-              <div className="w-16 h-16 rounded-full bg-light-secondary-container flex items-center justify-center border-2 border-light-secondary shrink-0 text-4xl" aria-label="Avatar de l'enfant">
-                {CHILD_AVATARS.find((avatar) => avatar.id === progress.avatarId)?.emoji || '👧🏾'}
+              <div className="w-16 h-16 rounded-full border-2 border-light-secondary shrink-0 overflow-hidden" aria-label="Avatar de l'enfant">
+                <ChildAvatar avatarId={progress.avatarId || 'aya'} className="w-full h-full" />
               </div>
               <div className="flex flex-col min-w-0">
                 {editingName ? (
