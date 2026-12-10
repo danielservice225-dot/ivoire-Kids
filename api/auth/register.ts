@@ -7,15 +7,15 @@ export default async function handler(req: any, res: any) {
   const email = String(req.body?.email || '').trim().toLowerCase().slice(0, 254);
   const password = String(req.body?.password || '');
   const parentalConsent = req.body?.parentalConsent === true;
-  if (fullName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 10) {
+  if (fullName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 10 || !parentalConsent) {
     return res.status(400).json({ error: 'Nom, e-mail valide, mot de passe de 10 caractères minimum et confirmation parentale requis.' });
   }
   try {
     await ensureSchema();
     const sql = getSql();
     const passwordHash = await hash(password, 12);
-    const rows = await sql`INSERT INTO parents (full_name, email, password_hash)
-      VALUES (${fullName}, ${email}, ${passwordHash})
+    const rows = await sql`INSERT INTO parents (full_name, email, password_hash, parental_consent_at)
+      VALUES (${fullName}, ${email}, ${passwordHash}, NOW())
       ON CONFLICT (email) DO NOTHING
       RETURNING id, full_name, email, role`;
     if (!rows.length) return res.status(409).json({ error: 'Un compte existe déjà avec cette adresse e-mail.' });
