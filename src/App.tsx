@@ -157,9 +157,12 @@ export default function App() {
     setView('parcours');
   };
 
-  const handleExistingAccount = () => {
-    if (childId) setView('parcours');
-    else setView('onboarding');
+  const handleLogout = async () => {
+    await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+    setParent(null);
+    setChildId(null);
+    setProgress(INITIAL_PROGRESS);
+    setView('onboarding');
   };
 
   const handleStartLesson = (lesson: LessonNode) => {
@@ -388,7 +391,7 @@ export default function App() {
         initialAge={progress.ageGroup}
         initialPeupleId={progress.selectedPeupleId || 'baoule'}
         onStart={handleOnboardingStart}
-        onExistingAccount={handleExistingAccount}
+        onLogout={handleLogout}
       />
     );
   }
