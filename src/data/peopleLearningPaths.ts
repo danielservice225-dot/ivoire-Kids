@@ -129,7 +129,7 @@ const PEOPLE_EVIDENCE: Record<string, { fact: string; source: { label: string; u
   ],
 };
 
-const groupEvidence = PEOPLE_EVIDENCE[id] || PEOPLE_EVIDENCE.baoule;
+const groupEvidence = PEOPLE_EVIDENCE[id] || [{ fact: `Les informations propres à ${name} doivent être documentées avant publication ; aucune donnée d’un autre peuple ne sera réutilisée.`, source: { label: 'Présidence de la République – Notre patrimoine', url: 'https://www.presidence.ci/la-cote-divoire/notre-patrimoine-2/' } }];
 const extraDays = extraTopics.map(([title, theme, objective, activity], index) => {
   const item = groupEvidence[index % groupEvidence.length];
   return {
