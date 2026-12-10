@@ -342,12 +342,43 @@ export default function App() {
   }
 
   if (!parent) {
-    return <AuthScreen onAuthenticated={(authenticatedParent) => {
+    return <AuthScreen onAuthenticated={async (authenticatedParent) => {
       setParent(authenticatedParent);
-      setDataHydrated(true);
-      fetch('/api/peuples').then((response) => response.ok ? response.json() : null).then((data) => {
-        if (Array.isArray(data?.peuples)) setPeuples(data.peuples);
-      }).catch((error) => console.error('Catalogue load failed', error));
+      try {
+        const [childrenResponse, peuplesResponse] = await Promise.all([
+          fetch('/api/children', { credentials: 'same-origin' }),
+          fetch('/api/peuples'),
+        ]);
+        if (peuplesResponse.ok) {
+          const catalogue = await peuplesResponse.json();
+          if (Array.isArray(catalogue.peuples)) setPeuples(catalogue.peuples);
+        }
+        if (childrenResponse.ok) {
+          const childrenData = await childrenResponse.json();
+          const firstChild = childrenData.children?.[0];
+          if (firstChild) {
+            setChildId(firstChild.id);
+            setProgress((prev) => ({
+              ...prev,
+              name: firstChild.name || prev.name,
+              ageGroup: firstChild.ageGroup || prev.ageGroup,
+              selectedPeupleId: firstChild.selectedPeupleId || prev.selectedPeupleId,
+            }));
+            const savedResponse = await fetch('/api/progress', { credentials: 'same-origin' });
+            if (savedResponse.ok) {
+              const saved = await savedResponse.json();
+              if (saved.record?.progress) {
+                setProgress(saved.record.progress as UserProgress);
+                if ((saved.record.progress as UserProgress).onboarded) setView('parcours');
+              }
+            }
+          }
+        }
+      } catch (error) {
+        console.error('Initial account data load failed', error);
+      } finally {
+        setDataHydrated(true);
+      }
     }} />;
   }
 
