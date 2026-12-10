@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AppShell } from './components/AppShell';
+import { AuthScreen } from './components/AuthScreen';
 import { PeopleDailyPath } from './components/PeopleDailyPath';
 import { InteractiveLesson } from './components/InteractiveLesson';
 import { OnboardingScreen } from './components/OnboardingScreen';
@@ -21,36 +22,13 @@ import {
   UserProgress,
 } from './types/ivoire';
 
-const STORAGE_PROGRESS_KEY = 'ivoire_kids_progress_v1';
-const STORAGE_PEUPLES_KEY = 'ivoire_kids_peuples_v1';
-
 export default function App() {
-  const [progress, setProgress] = useState<UserProgress>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_PROGRESS_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as UserProgress;
-        const migratedIds = parsed.completedLessonIds.map((id) =>
-          id.startsWith('game:') || id.includes(':') ? id : `${parsed.selectedLanguage}:${id}`
-        );
-        const legacyPeuple = INITIAL_PEUPLES.find((peuple) => peuple.languageId === parsed.selectedLanguage) || INITIAL_PEUPLES[0];
-        return { ...parsed, selectedPeupleId: parsed.selectedPeupleId || legacyPeuple.id, completedLessonIds: migratedIds };
-      }
-    } catch {
-      // Ignore storage error
-    }
-    return INITIAL_PROGRESS;
-  });
-
-  const [peuples, setPeuples] = useState<Peuple[]>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_PEUPLES_KEY);
-      if (saved) return JSON.parse(saved) as Peuple[];
-    } catch {
-      // Ignore storage error
-    }
-    return INITIAL_PEUPLES;
-  });
+  const [progress, setProgress] = useState<UserProgress>(INITIAL_PROGRESS);
+  const [peuples, setPeuples] = useState<Peuple[]>(INITIAL_PEUPLES);
+  const [parent, setParent] = useState<{ id: string; fullName: string; email: string; role: string } | null>(null);
+  const [childId, setChildId] = useState<string | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [dataHydrated, setDataHydrated] = useState(false);
 
   const [view, setView] = useState<AppView>(() =>
     progress.onboarded ? 'parcours' : 'onboarding'
@@ -59,20 +37,85 @@ export default function App() {
   const [activeLesson, setActiveLesson] = useState<LessonNode | null>(null);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(progress));
-    } catch {
-      // Ignore storage error
-    }
-  }, [progress]);
+    let active = true;
+    const restoreSession = async () => {
+      try {
+        const response = await fetch('/api/auth/me', { credentials: 'same-origin' });
+        if (!response.ok) return;
+        const session = await response.json();
+        if (!active) return;
+        setParent(session.parent);
+        const [childrenResponse, peuplesResponse] = await Promise.all([
+          fetch('/api/children', { credentials: 'same-origin' }),
+          fetch('/api/peuples'),
+        ]);
+        if (peuplesResponse.ok) {
+          const catalogue = await peuplesResponse.json();
+          if (Array.isArray(catalogue.peuples)) setPeuples(catalogue.peuples);
+        }
+        if (childrenResponse.ok) {
+          const childrenData = await childrenResponse.json();
+          const firstChild = childrenData.children?.[0];
+          if (firstChild) {
+            setChildId(firstChild.id);
+            setProgress((prev) => ({
+              ...prev,
+              name: firstChild.name || prev.name,
+              ageGroup: firstChild.ageGroup || prev.ageGroup,
+              selectedPeupleId: firstChild.selectedPeupleId || prev.selectedPeupleId,
+            }));
+            const progressResponse = await fetch('/api/progress', { credentials: 'same-origin' });
+            if (progressResponse.ok) {
+              const saved = await progressResponse.json();
+              if (saved.record?.progress && active) {
+                setProgress(saved.record.progress as UserProgress);
+                if ((saved.record.progress as UserProgress).onboarded) setView('parcours');
+              }
+            }
+          }
+        }
+      } catch (error) {
+        console.error('Session restoration failed', error);
+      } finally {
+        if (active) {
+          setDataHydrated(true);
+          setAuthLoading(false);
+        }
+      }
+    };
+    restoreSession();
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_PEUPLES_KEY, JSON.stringify(peuples));
-    } catch {
-      // Ignore storage error
-    }
-  }, [peuples]);
+    if (!parent) return;
+    fetch('/api/peuples')
+      .then((response) => response.ok ? response.json() : null)
+      .then((data) => {
+        if (Array.isArray(data?.peuples)) setPeuples(data.peuples);
+      })
+      .catch((error) => console.error('Cultural catalogue load failed', error));
+  }, [parent]);
+
+  useEffect(() => {
+    if (!childId || !dataHydrated) return;
+    fetch('/api/progress', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ childId, progress }),
+    }).catch((error) => console.error('Progress save failed', error));
+  }, [progress, childId, dataHydrated]);
+
+  useEffect(() => {
+    if (!parent || parent.role !== 'admin' || !dataHydrated) return;
+    fetch('/api/peuples', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ peuples }),
+    }).catch((error) => console.error('Cultural catalogue save failed', error));
+  }, [peuples, parent, dataHydrated]);
 
   const lessons = useMemo(
     () => getLessonsForLanguage(progress.selectedLanguage),
@@ -84,21 +127,39 @@ export default function App() {
     [peuples, selectedPeupleId]
   );
 
-  const handleOnboardingStart = (age: AgeGroup, peupleId: string) => {
+  const handleOnboardingStart = async (age: AgeGroup, peupleId: string) => {
     const chosenPeuple = INITIAL_PEUPLES.find((peuple) => peuple.id === peupleId) || INITIAL_PEUPLES[0];
-    setProgress((prev) => ({
-      ...prev,
+    const nextProgress = {
+      ...progress,
       ageGroup: age,
       selectedLanguage: chosenPeuple.languageId,
       selectedPeupleId: chosenPeuple.id,
       onboarded: true,
-    }));
+    };
+    setProgress(nextProgress);
+    try {
+      if (!childId) {
+        const response = await fetch('/api/children', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ name: progress.name || 'Mon enfant', ageGroup: age, selectedPeupleId: chosenPeuple.id }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Création du profil enfant impossible.');
+        setChildId(data.child.id);
+      }
+    } catch (error) {
+      console.error('Child profile creation failed', error);
+      window.alert(error instanceof Error ? error.message : 'Impossible de créer le profil enfant.');
+      return;
+    }
     setView('parcours');
   };
 
   const handleExistingAccount = () => {
-    setProgress((prev) => ({ ...prev, onboarded: true }));
-    setView('parcours');
+    if (childId) setView('parcours');
+    else setView('onboarding');
   };
 
   const handleStartLesson = (lesson: LessonNode) => {
@@ -275,6 +336,20 @@ export default function App() {
     setPeuples(INITIAL_PEUPLES);
     setView('onboarding');
   };
+
+  if (authLoading) {
+    return <div className="min-h-screen flex items-center justify-center text-light-on-surface-variant">Chargement sécurisé…</div>;
+  }
+
+  if (!parent) {
+    return <AuthScreen onAuthenticated={(authenticatedParent) => {
+      setParent(authenticatedParent);
+      setDataHydrated(true);
+      fetch('/api/peuples').then((response) => response.ok ? response.json() : null).then((data) => {
+        if (Array.isArray(data?.peuples)) setPeuples(data.peuples);
+      }).catch((error) => console.error('Catalogue load failed', error));
+    }} />;
+  }
 
   if (view === 'onboarding') {
     return (
