@@ -19,6 +19,7 @@ export async function ensureSchema() {
     role TEXT NOT NULL DEFAULT 'parent' CHECK (role IN ('parent','admin')),
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
   )`;
+  await sql`ALTER TABLE parents ADD COLUMN IF NOT EXISTS parental_consent_at TIMESTAMPTZ`;
   await sql`CREATE TABLE IF NOT EXISTS children (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     parent_id UUID NOT NULL REFERENCES parents(id) ON DELETE CASCADE,
