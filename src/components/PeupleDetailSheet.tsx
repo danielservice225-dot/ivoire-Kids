@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
 import { ASSETS } from '../data/ivoireData';
-import { LanguageId, Peuple } from '../types/ivoire';
+import { Peuple } from '../types/ivoire';
 import { speakWord } from '../utils/audio';
 
 interface PeupleDetailSheetProps {
   peuple: Peuple;
   onBack: () => void;
-  onStartInteractiveCourse: (language: LanguageId) => void;
+  onStartInteractiveCourse: (peupleId: string) => void;
 }
 
 export const PeupleDetailSheet: React.FC<PeupleDetailSheetProps> = ({
@@ -58,13 +58,13 @@ export const PeupleDetailSheet: React.FC<PeupleDetailSheetProps> = ({
 
         <button
           type="button"
-          onClick={() => onStartInteractiveCourse(peuple.languageId)}
+          onClick={() => onStartInteractiveCourse(peuple.id)}
           className="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary border-2 border-b-4 border-light-primary-container font-label text-label-md transition-transform duration-150 active:translate-y-0.5 hover:brightness-110 cursor-pointer shrink-0"
         >
           <span className="material-symbols-outlined text-title-md" aria-hidden="true">
             play_arrow
           </span>
-          <span className="whitespace-nowrap">Cours interactif</span>
+          <span className="whitespace-nowrap">Parcours quotidien</span>
         </button>
       </div>
 
