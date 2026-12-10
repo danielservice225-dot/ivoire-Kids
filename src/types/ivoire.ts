@@ -122,7 +122,8 @@ export interface ParentalSettings {
   dailyLimitMin: number;
 }
 
-export interface UserProgress {\n  avatarId?: string;
+export interface UserProgress {
+  avatarId?: string;
   name: string;
   ageGroup: AgeGroup;
   selectedLanguage: LanguageId;
