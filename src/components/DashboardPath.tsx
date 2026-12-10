@@ -29,9 +29,9 @@ export const DashboardPath: React.FC<DashboardPathProps> = ({
   const lesson3 = lessons[2];
   const examLesson = lessons[3];
 
-  const l1Done = progress.completedLessonIds.includes(lesson1.id);
-  const l2Done = progress.completedLessonIds.includes(lesson2.id);
-  const l3Done = progress.completedLessonIds.includes(lesson3.id);
+  const l1Done = progress.completedLessonIds.includes(`${progress.selectedLanguage}:${lesson1.id}`);
+  const l2Done = progress.completedLessonIds.includes(`${progress.selectedLanguage}:${lesson2.id}`);
+  const l3Done = progress.completedLessonIds.includes(`${progress.selectedLanguage}:${lesson3.id}`);
   const examUnlocked = l1Done && l2Done && l3Done;
   const chestReady = l1Done && l2Done;
 
