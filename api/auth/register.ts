@@ -1,5 +1,5 @@
 import { hash } from 'bcryptjs';
-import { ensureSchema, getSql, createSession, setSessionCookie, methodNotAllowed } from '../../lib/server/db';
+import { ensureSchema, getSql, createSession, setSessionCookie, methodNotAllowed } from '../../lib/server/db.js';
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'POST') return methodNotAllowed(res, 'POST');

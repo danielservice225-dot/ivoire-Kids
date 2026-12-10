@@ -1,5 +1,5 @@
-import { INITIAL_PEUPLES } from '../src/data/ivoireData';
-import { ensureSchema, getSql, getSessionParentId, methodNotAllowed } from '../lib/server/db';
+import { INITIAL_PEUPLES } from '../src/data/ivoireData.js';
+import { ensureSchema, getSql, getSessionParentId, methodNotAllowed } from '../lib/server/db.js';
 
 export default async function handler(req: any, res: any) {
   try {
