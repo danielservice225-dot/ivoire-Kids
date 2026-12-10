@@ -134,21 +134,11 @@ export default function App() {
         : [...prev.completedLessonIds, progressId];
       const courseLessons = getLessonsForLanguage(prev.selectedLanguage);
       const courseFinished = courseLessons.every((lesson) => updatedCompleted.includes(`${prev.selectedLanguage}:${lesson.id}`));
-      const languageOrder: LanguageId[] = ['Baoulé', 'Dioula', 'Bété', 'Sénoufo'];
-      const startIndex = languageOrder.indexOf(prev.selectedLanguage);
-      const nextLanguageOrder = [
-        ...languageOrder.slice(startIndex + 1),
-        ...languageOrder.slice(0, startIndex),
-      ];
-      const nextLanguage = courseFinished
-        ? nextLanguageOrder.find((language) =>
-            !getLessonsForLanguage(language).every((lesson) => updatedCompleted.includes(`${language}:${lesson.id}`))
-          )
-        : undefined;
       return {
         ...prev,
-        selectedLanguage: nextLanguage || prev.selectedLanguage,
-        chestClaimed: nextLanguage ? false : prev.chestClaimed,
+        // L'enfant conserve toujours le peuple/la langue choisis.
+        // Terminer un parcours ne déclenche jamais un changement d'ethnie.
+        chestClaimed: courseFinished ? false : prev.chestClaimed,
         totalXp: prev.totalXp + (alreadyDone ? 0 : xpEarned),
         dailyXp: prev.dailyXp + (alreadyDone ? 0 : xpEarned),
         spokenWordsCount: prev.spokenWordsCount + Math.max(1, spokenCount),
@@ -157,8 +147,8 @@ export default function App() {
         history: [
           {
             id: `h-${Date.now()}`,
-            title: courseFinished && nextLanguage
-              ? `Parcours ${prev.selectedLanguage} terminé — prochain : ${nextLanguage}`
+            title: courseFinished
+              ? `Parcours ${prev.selectedLanguage} terminé — continue à explorer ce peuple !`
               : `${lessonTitle} (${prev.selectedLanguage})`,
             meta: "À l'instant • Parcours culturel",
             xp: alreadyDone ? 0 : xpEarned,
