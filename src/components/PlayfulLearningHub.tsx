@@ -15,10 +15,33 @@ const ACTIVITIES = [
 ];
 
 const OBJECTS = [
-  { name: 'Balafon', icon: 'music_note' },
-  { name: 'Calebasse', icon: 'circle' },
-  { name: 'Pagne', icon: 'checkroom' },
-  { name: 'Tambour', icon: 'album' },
+  { name: 'Balafon', icon: 'music_note', pair: 'instrument' },
+  { name: 'Calebasse', icon: 'circle', pair: 'calebasse' },
+  { name: 'Pagne', icon: 'checkroom', pair: 'textile' },
+  { name: 'Tambour', icon: 'album', pair: 'tambour' },
+];
+
+const MEMORY_CARDS = [
+  { id: 1, label: 'Balafon', icon: 'music_note', pair: 'instrument' },
+  { id: 2, label: 'Instrument', icon: 'music_note', pair: 'instrument' },
+  { id: 3, label: 'Calebasse', icon: 'circle', pair: 'calebasse' },
+  { id: 4, label: 'Récipient', icon: 'circle', pair: 'calebasse' },
+  { id: 5, label: 'Pagne', icon: 'checkroom', pair: 'textile' },
+  { id: 6, label: 'Tissu', icon: 'checkroom', pair: 'textile' },
+  { id: 7, label: 'Tambour', icon: 'album', pair: 'tambour' },
+  { id: 8, label: 'Percussion', icon: 'album', pair: 'tambour' },
+];
+
+const OBSERVE_QUESTIONS = [
+  { prompt: 'Quel objet sert à faire de la musique ?', answer: 'Balafon', options: ['Balafon', 'Pagne', 'Calebasse'] },
+  { prompt: 'Quel objet est un vêtement ?', answer: 'Pagne', options: ['Tambour', 'Pagne', 'Balafon'] },
+  { prompt: 'Quel objet est un instrument à percussion ?', answer: 'Tambour', options: ['Calebasse', 'Tambour', 'Pagne'] },
+];
+
+const COUNT_QUESTIONS = [
+  { prompt: 'Combien de calebasses vois-tu ?', answer: '2', icon: 'circle', count: 2, options: ['1', '2', '3'] },
+  { prompt: 'Combien de tambours vois-tu ?', answer: '3', icon: 'album', count: 3, options: ['1', '2', '3'] },
+  { prompt: 'Combien de pagnes vois-tu ?', answer: '1', icon: 'checkroom', count: 1, options: ['1', '2', '3'] },
 ];
 
 export const PlayfulLearningHub: React.FC<PlayfulLearningHubProps> = ({ ageGroup, progress, onCompleteGame }) => {
@@ -27,14 +50,13 @@ export const PlayfulLearningHub: React.FC<PlayfulLearningHubProps> = ({ ageGroup
   const [feedback, setFeedback] = useState<string | null>(null);
   const [finished, setFinished] = useState(false);
   const [score, setScore] = useState(0);
+  const [memoryChoice, setMemoryChoice] = useState<number[]>([]);
+  const [memoryMatched, setMemoryMatched] = useState<string[]>([]);
+  const [memoryMessage, setMemoryMessage] = useState('');
 
   const isYoungLearner = ageGroup === '5-7';
   const game = ACTIVITIES.find((item) => item.id === activeGame);
-  const questions = useMemo(() => [
-    { prompt: 'Quel objet sert à faire de la musique ?', answer: 'Balafon', options: ['Balafon', 'Pagne', 'Calebasse'] },
-    { prompt: 'Quel objet est un vêtement ?', answer: 'Pagne', options: ['Tambour', 'Pagne', 'Balafon'] },
-    { prompt: 'Quel objet est un instrument à percussion ?', answer: 'Tambour', options: ['Calebasse', 'Tambour', 'Pagne'] },
-  ], []);
+  const questions = useMemo(() => activeGame === 'gaston-count' ? COUNT_QUESTIONS : OBSERVE_QUESTIONS, [activeGame]);
   const current = questions[round];
 
   const startGame = (id: string) => {
@@ -43,6 +65,16 @@ export const PlayfulLearningHub: React.FC<PlayfulLearningHubProps> = ({ ageGroup
     setScore(0);
     setFeedback(null);
     setFinished(false);
+    setMemoryChoice([]);
+    setMemoryMatched([]);
+    setMemoryMessage('');
+  };
+
+  const completeGame = () => {
+    if (!game) return;
+    setFinished(true);
+    playSuccessChime();
+    onCompleteGame(game.id, game.xp);
   };
 
   const answer = (choice: string) => {
@@ -58,9 +90,32 @@ export const PlayfulLearningHub: React.FC<PlayfulLearningHubProps> = ({ ageGroup
       setFeedback(null);
       return;
     }
-    setFinished(true);
-    playSuccessChime();
-    if (game) onCompleteGame(game.id, game.xp);
+    completeGame();
+  };
+
+  const chooseMemoryCard = (card: (typeof MEMORY_CARDS)[number]) => {
+    if (memoryMatched.includes(card.pair) || memoryChoice.includes(card.id)) return;
+    if (memoryChoice.length === 2) {
+      setMemoryChoice([card.id]);
+      setMemoryMessage('');
+      return;
+    }
+    const nextChoice = [...memoryChoice, card.id];
+    setMemoryChoice(nextChoice);
+    if (nextChoice.length === 2) {
+      const first = MEMORY_CARDS.find((item) => item.id === nextChoice[0]);
+      if (first?.pair === card.pair) {
+        const matched = [...memoryMatched, card.pair];
+        setMemoryMatched(matched);
+        setMemoryMessage('Paire trouvée ! Bien joué !');
+        if (matched.length === MEMORY_CARDS.length / 2) {
+          setScore(matched.length);
+          completeGame();
+        }
+      } else {
+        setMemoryMessage('Pas encore ! Choisis une autre paire.');
+      }
+    }
   };
 
   const completed = (id: string) => progress.completedLessonIds.includes(`game:${id}`);
@@ -97,20 +152,55 @@ export const PlayfulLearningHub: React.FC<PlayfulLearningHubProps> = ({ ageGroup
           </div>
         )}
 
-        {activeGame && game && !finished && current && (
+        {activeGame === 'gaston-memory' && !finished && (
           <div className="rounded-lg bg-light-surface-container-low border-2 border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
             <div className="flex items-center justify-between gap-2">
-              <span className="font-label text-label-sm text-light-primary">{game.title}</span>
+              <span className="font-label text-label-sm text-light-primary">Mémoire de Gaston</span>
+              <span className="font-label text-label-sm text-light-on-surface-variant">{memoryMatched.length} / 4 paires</span>
+            </div>
+            <h3 className="font-title text-title-lg text-light-on-surface text-center">Associe chaque objet à son indice !</h3>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-gutter-sm">
+              {MEMORY_CARDS.map((card) => {
+                const visible = memoryChoice.includes(card.id) || memoryMatched.includes(card.pair);
+                return (
+                  <button key={card.id} type="button" onClick={() => chooseMemoryCard(card)}
+                    className={`min-h-28 rounded-lg border-2 border-b-4 p-gutter-sm flex flex-col items-center justify-center gap-2 ${visible ? 'bg-light-secondary-container border-light-secondary' : 'bg-light-surface-container-lowest border-light-outline-variant hover:border-light-primary'}`}>
+                    {visible ? (
+                      <>
+                        <span className="material-symbols-outlined text-headline-lg text-light-primary">{card.icon}</span>
+                        <span className="font-title text-title-sm text-light-on-surface">{card.label}</span>
+                      </>
+                    ) : <span className="material-symbols-outlined text-headline-lg text-light-on-surface-variant">help</span>}
+                  </button>
+                );
+              })}
+            </div>
+            {memoryMessage && <p className="font-title text-title-md text-light-secondary text-center">{memoryMessage}</p>}
+            <button type="button" onClick={() => { setActiveGame(null); setMemoryChoice([]); }} className="self-start font-label text-label-sm text-light-on-surface-variant underline">Quitter le jeu</button>
+          </div>
+        )}
+
+        {activeGame && activeGame !== 'gaston-memory' && !finished && current && (
+          <div className="rounded-lg bg-light-surface-container-low border-2 border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-label text-label-sm text-light-primary">{game?.title}</span>
               <span className="font-label text-label-sm text-light-on-surface-variant">Question {round + 1} / {questions.length}</span>
             </div>
             <h3 className="font-title text-title-lg text-light-on-surface text-center">{current.prompt}</h3>
+            {activeGame === 'gaston-count' && (
+              <div className="flex justify-center gap-3 py-gutter-sm" aria-label={`${current.count} objets`}>
+                {Array.from({ length: current.count }, (_, index) => (
+                  <span key={index} className="material-symbols-outlined text-display-lg-mobile text-light-primary">{current.icon}</span>
+                ))}
+              </div>
+            )}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
               {current.options.map((option) => {
                 const object = OBJECTS.find((item) => item.name === option);
                 return (
                   <button key={option} type="button" disabled={!!feedback} onClick={() => answer(option)}
-                    className="min-h-28 bg-light-surface-container-lowest border-2 border-b-4 border-light-outline-variant hover:border-light-primary disabled:opacity-75 rounded-lg p-gutter-md flex flex-col items-center justify-center gap-2 cursor-pointer">
-                    <span className="material-symbols-outlined text-display-lg-mobile text-light-primary">{object?.icon || 'help'}</span>
+                    className="min-h-24 bg-light-surface-container-lowest border-2 border-b-4 border-light-outline-variant hover:border-light-primary disabled:opacity-75 rounded-lg p-gutter-md flex flex-col items-center justify-center gap-2 cursor-pointer">
+                    {object && <span className="material-symbols-outlined text-display-lg-mobile text-light-primary">{object.icon}</span>}
                     <span className="font-title text-title-md text-light-on-surface">{option}</span>
                   </button>
                 );
@@ -132,7 +222,7 @@ export const PlayfulLearningHub: React.FC<PlayfulLearningHubProps> = ({ ageGroup
           <div className="rounded-lg bg-light-secondary-container p-gutter-lg flex flex-col items-center text-center gap-gutter-sm">
             <span className="material-symbols-outlined text-display-lg-mobile text-light-secondary">workspace_premium</span>
             <h3 className="font-display text-headline-md text-light-on-secondary-container">Mission terminée !</h3>
-            <p className="font-body text-body-md text-light-on-secondary-container">Tu as trouvé {score} réponse(s) sur {questions.length}. Tu gagnes {game?.xp ?? 0} XP.</p>
+            <p className="font-body text-body-md text-light-on-secondary-container">Tu as réussi {score} défi(s). Tu gagnes {game?.xp ?? 0} XP.</p>
             <button type="button" onClick={() => setActiveGame(null)} className="px-gutter-lg py-2.5 rounded-md bg-light-secondary text-light-on-secondary border-2 border-b-4 border-light-on-secondary-container font-label cursor-pointer">Retour aux jeux</button>
           </div>
         )}
