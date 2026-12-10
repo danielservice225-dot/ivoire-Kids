@@ -323,6 +323,9 @@ export default function App() {
     >
       {view === 'parcours' && (
         <>
+          {progress.ageGroup === '5-7' && (
+            <PlayfulLearningHub ageGroup={progress.ageGroup} progress={progress} onCompleteGame={handleGameComplete} />
+          )}
           <DashboardPath
             progress={progress}
             lessons={lessons}
@@ -330,7 +333,9 @@ export default function App() {
             onClaimChest={handleClaimChest}
             onNavigate={handleNavigate}
           />
-          <PlayfulLearningHub ageGroup={progress.ageGroup} progress={progress} onCompleteGame={handleGameComplete} />
+          {progress.ageGroup !== '5-7' && (
+            <PlayfulLearningHub ageGroup={progress.ageGroup} progress={progress} onCompleteGame={handleGameComplete} />
+          )}
         </>
       )}
 
