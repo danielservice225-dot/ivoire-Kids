@@ -99,7 +99,7 @@ export default function App() {
 
   const handleStartVocalMode = () => {
     const nextLesson =
-      lessons.find((l) => !progress.completedLessonIds.includes(l.id)) || lessons[1] || lessons[0];
+      lessons.find((l) => !progress.completedLessonIds.includes(`${progress.selectedLanguage}:${l.id}`)) || lessons[0];
     setActiveLesson(nextLesson);
     setView('lecon');
   };
@@ -121,23 +121,35 @@ export default function App() {
     const lessonId = activeLesson.id;
 
     setProgress((prev) => {
-      const alreadyDone = prev.completedLessonIds.includes(lessonId);
+      const progressId = `${prev.selectedLanguage}:${lessonId}`;
+      const alreadyDone = prev.completedLessonIds.includes(progressId);
       const updatedCompleted = alreadyDone
         ? prev.completedLessonIds
-        : [...prev.completedLessonIds, lessonId];
+        : [...prev.completedLessonIds, progressId];
+      const courseLessons = getLessonsForLanguage(prev.selectedLanguage);
+      const courseFinished = courseLessons.every((lesson) => updatedCompleted.includes(`${prev.selectedLanguage}:${lesson.id}`));
+      const languageOrder: LanguageId[] = ['Baoulé', 'Dioula', 'Bété', 'Sénoufo'];
+      const nextLanguage = courseFinished
+        ? languageOrder.find((language) => language !== prev.selectedLanguage &&
+            !getLessonsForLanguage(language).every((lesson) => updatedCompleted.includes(`${language}:${lesson.id}`)))
+        : undefined;
       return {
         ...prev,
-        totalXp: prev.totalXp + xpEarned,
-        dailyXp: prev.dailyXp + xpEarned,
+        selectedLanguage: nextLanguage || prev.selectedLanguage,
+        chestClaimed: nextLanguage ? false : prev.chestClaimed,
+        totalXp: prev.totalXp + (alreadyDone ? 0 : xpEarned),
+        dailyXp: prev.dailyXp + (alreadyDone ? 0 : xpEarned),
         spokenWordsCount: prev.spokenWordsCount + Math.max(1, spokenCount),
         wordsMastered: prev.wordsMastered + (alreadyDone ? 1 : 4),
         completedLessonIds: updatedCompleted,
         history: [
           {
             id: `h-${Date.now()}`,
-            title: `${lessonTitle} (${prev.selectedLanguage})`,
-            meta: "À l'instant • Mode vocal + Quiz",
-            xp: xpEarned,
+            title: courseFinished && nextLanguage
+              ? `Parcours ${prev.selectedLanguage} terminé — prochain : ${nextLanguage}`
+              : `${lessonTitle} (${prev.selectedLanguage})`,
+            meta: "À l'instant • Parcours culturel",
+            xp: alreadyDone ? 0 : xpEarned,
           },
           ...prev.history.slice(0, 8),
         ],
