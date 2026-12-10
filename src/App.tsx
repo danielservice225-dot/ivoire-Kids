@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AppShell } from './components/AppShell';
+import { AuthScreen } from './components/AuthScreen';
 import { PeopleDailyPath } from './components/PeopleDailyPath';
 import { InteractiveLesson } from './components/InteractiveLesson';
 import { OnboardingScreen } from './components/OnboardingScreen';
@@ -21,36 +22,28 @@ import {
   UserProgress,
 } from './types/ivoire';
 
-const STORAGE_PROGRESS_KEY = 'ivoire_kids_progress_v1';
-const STORAGE_PEUPLES_KEY = 'ivoire_kids_peuples_v1';
+const EMPTY_PROGRESS: UserProgress = {
+  ...INITIAL_PROGRESS,
+  name: 'Mon enfant',
+  streakDays: 0,
+  totalXp: 0,
+  dailyXp: 0,
+  completedLessonIds: [],
+  chestClaimed: false,
+  discoveredPeupleIds: [],
+  spokenWordsCount: 0,
+  wordsMastered: 0,
+  history: [],
+  onboarded: false,
+};
 
 export default function App() {
-  const [progress, setProgress] = useState<UserProgress>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_PROGRESS_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved) as UserProgress;
-        const migratedIds = parsed.completedLessonIds.map((id) =>
-          id.startsWith('game:') || id.includes(':') ? id : `${parsed.selectedLanguage}:${id}`
-        );
-        const legacyPeuple = INITIAL_PEUPLES.find((peuple) => peuple.languageId === parsed.selectedLanguage) || INITIAL_PEUPLES[0];
-        return { ...parsed, selectedPeupleId: parsed.selectedPeupleId || legacyPeuple.id, completedLessonIds: migratedIds };
-      }
-    } catch {
-      // Ignore storage error
-    }
-    return INITIAL_PROGRESS;
-  });
-
-  const [peuples, setPeuples] = useState<Peuple[]>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_PEUPLES_KEY);
-      if (saved) return JSON.parse(saved) as Peuple[];
-    } catch {
-      // Ignore storage error
-    }
-    return INITIAL_PEUPLES;
-  });
+  const [progress, setProgress] = useState<UserProgress>(EMPTY_PROGRESS);
+  const [peuples, setPeuples] = useState<Peuple[]>(INITIAL_PEUPLES);
+  const [parent, setParent] = useState<{ id: string; fullName: string; email: string; role: string } | null>(null);
+  const [childId, setChildId] = useState<string | null>(null);
+  const [authLoading, setAuthLoading] = useState(true);
+  const [dataHydrated, setDataHydrated] = useState(false);
 
   const [view, setView] = useState<AppView>(() =>
     progress.onboarded ? 'parcours' : 'onboarding'
@@ -59,20 +52,87 @@ export default function App() {
   const [activeLesson, setActiveLesson] = useState<LessonNode | null>(null);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_PROGRESS_KEY, JSON.stringify(progress));
-    } catch {
-      // Ignore storage error
-    }
-  }, [progress]);
+    let active = true;
+    const restoreSession = async () => {
+      try {
+        const response = await fetch('/api/auth/me', { credentials: 'same-origin' });
+        if (!response.ok) return;
+        const session = await response.json();
+        if (!active) return;
+        setParent(session.parent);
+        const [childrenResponse, peuplesResponse] = await Promise.all([
+          fetch('/api/children', { credentials: 'same-origin' }),
+          fetch('/api/peuples'),
+        ]);
+        if (peuplesResponse.ok) {
+          const catalogue = await peuplesResponse.json();
+          if (Array.isArray(catalogue.peuples)) setPeuples(catalogue.peuples);
+        }
+        if (childrenResponse.ok) {
+          const childrenData = await childrenResponse.json();
+          const firstChild = childrenData.children?.[0];
+          if (!firstChild) setProgress(EMPTY_PROGRESS);
+          if (firstChild) {
+            setChildId(firstChild.id);
+            setProgress({
+              ...EMPTY_PROGRESS,
+              name: firstChild.name || EMPTY_PROGRESS.name,
+              ageGroup: firstChild.ageGroup || EMPTY_PROGRESS.ageGroup,
+              selectedPeupleId: firstChild.selectedPeupleId || EMPTY_PROGRESS.selectedPeupleId,
+              onboarded: true,
+            });
+            const progressResponse = await fetch('/api/progress', { credentials: 'same-origin' });
+            if (progressResponse.ok) {
+              const saved = await progressResponse.json();
+              if (saved.record?.progress && active) {
+                setProgress(saved.record.progress as UserProgress);
+                if ((saved.record.progress as UserProgress).onboarded) setView('parcours');
+              }
+            }
+          }
+        }
+      } catch (error) {
+        console.error('Session restoration failed', error);
+      } finally {
+        if (active) {
+          setDataHydrated(true);
+          setAuthLoading(false);
+        }
+      }
+    };
+    restoreSession();
+    return () => { active = false; };
+  }, []);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_PEUPLES_KEY, JSON.stringify(peuples));
-    } catch {
-      // Ignore storage error
-    }
-  }, [peuples]);
+    if (!parent) return;
+    fetch('/api/peuples')
+      .then((response) => response.ok ? response.json() : null)
+      .then((data) => {
+        if (Array.isArray(data?.peuples)) setPeuples(data.peuples);
+      })
+      .catch((error) => console.error('Cultural catalogue load failed', error));
+  }, [parent]);
+
+  useEffect(() => {
+    if (!childId || !dataHydrated) return;
+    fetch('/api/progress', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ childId, progress }),
+    }).catch((error) => console.error('Progress save failed', error));
+  }, [progress, childId, dataHydrated]);
+
+  useEffect(() => {
+    if (!parent || parent.role !== 'admin' || !dataHydrated) return;
+    fetch('/api/peuples', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify({ peuples }),
+    }).catch((error) => console.error('Cultural catalogue save failed', error));
+  }, [peuples, parent, dataHydrated]);
 
   const lessons = useMemo(
     () => getLessonsForLanguage(progress.selectedLanguage),
@@ -84,21 +144,42 @@ export default function App() {
     [peuples, selectedPeupleId]
   );
 
-  const handleOnboardingStart = (age: AgeGroup, peupleId: string) => {
+  const handleOnboardingStart = async (age: AgeGroup, peupleId: string) => {
     const chosenPeuple = INITIAL_PEUPLES.find((peuple) => peuple.id === peupleId) || INITIAL_PEUPLES[0];
-    setProgress((prev) => ({
-      ...prev,
+    const nextProgress = {
+      ...progress,
       ageGroup: age,
       selectedLanguage: chosenPeuple.languageId,
       selectedPeupleId: chosenPeuple.id,
       onboarded: true,
-    }));
+    };
+    setProgress(nextProgress);
+    try {
+      if (!childId) {
+        const response = await fetch('/api/children', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ name: progress.name || 'Mon enfant', ageGroup: age, selectedPeupleId: chosenPeuple.id }),
+        });
+        const data = await response.json();
+        if (!response.ok) throw new Error(data.error || 'Création du profil enfant impossible.');
+        setChildId(data.child.id);
+      }
+    } catch (error) {
+      console.error('Child profile creation failed', error);
+      window.alert(error instanceof Error ? error.message : 'Impossible de créer le profil enfant.');
+      return;
+    }
     setView('parcours');
   };
 
-  const handleExistingAccount = () => {
-    setProgress((prev) => ({ ...prev, onboarded: true }));
-    setView('parcours');
+  const handleLogout = async () => {
+    await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+    setParent(null);
+    setChildId(null);
+    setProgress(EMPTY_PROGRESS);
+    setView('onboarding');
   };
 
   const handleStartLesson = (lesson: LessonNode) => {
@@ -276,13 +357,59 @@ export default function App() {
     setView('onboarding');
   };
 
+  if (authLoading) {
+    return <div className="min-h-screen flex items-center justify-center text-light-on-surface-variant">Chargement sécurisé…</div>;
+  }
+
+  if (!parent) {
+    return <AuthScreen onAuthenticated={async (authenticatedParent, isNewAccount) => {
+      setParent(authenticatedParent);
+      if (isNewAccount) setProgress(EMPTY_PROGRESS);
+      try {
+        const [childrenResponse, peuplesResponse] = await Promise.all([
+          fetch('/api/children', { credentials: 'same-origin' }),
+          fetch('/api/peuples'),
+        ]);
+        if (peuplesResponse.ok) {
+          const catalogue = await peuplesResponse.json();
+          if (Array.isArray(catalogue.peuples)) setPeuples(catalogue.peuples);
+        }
+        if (childrenResponse.ok) {
+          const childrenData = await childrenResponse.json();
+          const firstChild = childrenData.children?.[0];
+          if (firstChild) {
+            setChildId(firstChild.id);
+            setProgress((prev) => ({
+              ...prev,
+              name: firstChild.name || prev.name,
+              ageGroup: firstChild.ageGroup || prev.ageGroup,
+              selectedPeupleId: firstChild.selectedPeupleId || prev.selectedPeupleId,
+            }));
+            const savedResponse = await fetch('/api/progress', { credentials: 'same-origin' });
+            if (savedResponse.ok) {
+              const saved = await savedResponse.json();
+              if (saved.record?.progress) {
+                setProgress(saved.record.progress as UserProgress);
+                if ((saved.record.progress as UserProgress).onboarded) setView('parcours');
+              }
+            }
+          }
+        }
+      } catch (error) {
+        console.error('Initial account data load failed', error);
+      } finally {
+        setDataHydrated(true);
+      }
+    }} />;
+  }
+
   if (view === 'onboarding') {
     return (
       <OnboardingScreen
         initialAge={progress.ageGroup}
         initialPeupleId={progress.selectedPeupleId || 'baoule'}
         onStart={handleOnboardingStart}
-        onExistingAccount={handleExistingAccount}
+        onLogout={handleLogout}
       />
     );
   }
