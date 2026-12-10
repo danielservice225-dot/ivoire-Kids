@@ -7,6 +7,7 @@ import { ParentsAdminSpace } from './components/ParentsAdminSpace';
 import { PeoplesMapLibrary } from './components/PeoplesMapLibrary';
 import { PeupleDetailSheet } from './components/PeupleDetailSheet';
 import { ProfileBadgesGaston } from './components/ProfileBadgesGaston';
+import { PlayfulLearningHub } from './components/PlayfulLearningHub';
 import { INITIAL_PEUPLES, INITIAL_PROGRESS, getLessonsForLanguage } from './data/ivoireData';
 import {
   AgeGroup,
@@ -145,6 +146,23 @@ export default function App() {
 
     setActiveLesson(null);
     setView('parcours');
+  };
+
+  const handleGameComplete = (gameId: string, xp: number) => {
+    const progressId = `game:${gameId}`;
+    setProgress((prev) => {
+      if (prev.completedLessonIds.includes(progressId)) return prev;
+      return {
+        ...prev,
+        totalXp: prev.totalXp + xp,
+        dailyXp: prev.dailyXp + xp,
+        completedLessonIds: [...prev.completedLessonIds, progressId],
+        history: [
+          { id: `h-${Date.now()}`, title: `Jeu éducatif : ${gameId}`, meta: "À l'instant • Jeux de Gaston", xp },
+          ...prev.history.slice(0, 8),
+        ],
+      };
+    });
   };
 
   const handleClaimChest = () => {
@@ -286,13 +304,16 @@ export default function App() {
       onOpenOnboarding={() => setView('onboarding')}
     >
       {view === 'parcours' && (
-        <DashboardPath
-          progress={progress}
-          lessons={lessons}
-          onStartLesson={handleStartLesson}
-          onClaimChest={handleClaimChest}
-          onNavigate={handleNavigate}
-        />
+        <>
+          <DashboardPath
+            progress={progress}
+            lessons={lessons}
+            onStartLesson={handleStartLesson}
+            onClaimChest={handleClaimChest}
+            onNavigate={handleNavigate}
+          />
+          <PlayfulLearningHub ageGroup={progress.ageGroup} progress={progress} onCompleteGame={handleGameComplete} />
+        </>
       )}
 
       {view === 'peuples' && (
