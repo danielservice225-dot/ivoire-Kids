@@ -135,9 +135,15 @@ export default function App() {
       const courseLessons = getLessonsForLanguage(prev.selectedLanguage);
       const courseFinished = courseLessons.every((lesson) => updatedCompleted.includes(`${prev.selectedLanguage}:${lesson.id}`));
       const languageOrder: LanguageId[] = ['Baoulé', 'Dioula', 'Bété', 'Sénoufo'];
+      const startIndex = languageOrder.indexOf(prev.selectedLanguage);
+      const nextLanguageOrder = [
+        ...languageOrder.slice(startIndex + 1),
+        ...languageOrder.slice(0, startIndex),
+      ];
       const nextLanguage = courseFinished
-        ? languageOrder.find((language) => language !== prev.selectedLanguage &&
-            !getLessonsForLanguage(language).every((lesson) => updatedCompleted.includes(`${language}:${lesson.id}`)))
+        ? nextLanguageOrder.find((language) =>
+            !getLessonsForLanguage(language).every((lesson) => updatedCompleted.includes(`${language}:${lesson.id}`))
+          )
         : undefined;
       return {
         ...prev,
