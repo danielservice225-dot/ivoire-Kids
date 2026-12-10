@@ -64,7 +64,7 @@ export const PeopleDailyPath: React.FC<Props> = ({ peuple, progress, onCompleteD
           <p className="font-body text-body-md text-light-on-surface-variant">{day.activity}</p>
         </div>
         {alreadyLearnedToday && !completed[currentIndex] && <p className="font-label text-label-sm text-light-secondary">Tu as déjà validé une étape aujourd’hui. Reviens demain pour la suite de ton parcours.</p>}
-        {allDone && <p className="font-label text-label-sm text-light-secondary">Bravo ! Tu as terminé ce premier cycle. Un nouveau cycle de 7 jours sera préparé après validation éditoriale.</p>}
+        {allDone && <p className="font-label text-label-sm text-light-secondary">Bravo ! Tu as terminé les 28 jours de ce parcours. Les prochaines étapes seront ajoutées après leur vérification documentaire.</p>}
         {!allDone && !completed[currentIndex] && !alreadyLearnedToday && <button type="button" onClick={() => { setShowLesson(true); setFeedback(''); }} className="self-start px-gutter-lg py-3 rounded-md bg-light-primary text-light-on-primary border-2 border-b-4 border-light-primary-container font-label cursor-pointer">Commencer le défi du jour</button>}
         {completed[currentIndex] && <p className="font-label text-label-sm text-light-secondary">Étape déjà terminée. Continue demain pour découvrir la suite.</p>}
       </section>
