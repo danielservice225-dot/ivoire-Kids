@@ -6,8 +6,9 @@ export default async function handler(req: any, res: any) {
   const fullName = String(req.body?.fullName || '').trim().slice(0, 100);
   const email = String(req.body?.email || '').trim().toLowerCase().slice(0, 254);
   const password = String(req.body?.password || '');
+  const parentalConsent = req.body?.parentalConsent === true;
   if (fullName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 10) {
-    return res.status(400).json({ error: 'Nom, adresse e-mail valide et mot de passe de 10 caractères minimum requis.' });
+    return res.status(400).json({ error: 'Nom, e-mail valide, mot de passe de 10 caractères minimum et confirmation parentale requis.' });
   }
   try {
     await ensureSchema();
