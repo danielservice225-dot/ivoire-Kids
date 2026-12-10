@@ -2,10 +2,12 @@ import React, { useState } from 'react';
 import { ASSETS } from '../data/ivoireData';
 import { GastonOutfit, UserProgress } from '../types/ivoire';
 import { playWarmTone } from '../utils/audio';
+import { AvatarPicker, CHILD_AVATARS, ChildAvatarId } from './AvatarPicker';
 
 interface ProfileBadgesGastonProps {
   progress: UserProgress;
   onSelectOutfit: (outfit: GastonOutfit) => void;
+  onSelectAvatar: (avatarId: ChildAvatarId) => void;
   onUpdateName: (name: string) => void;
   onChangeLanguageOrAge: () => void;
 }
@@ -20,6 +22,7 @@ const OUTFITS: { id: GastonOutfit; icon: string }[] = [
 export const ProfileBadgesGaston: React.FC<ProfileBadgesGastonProps> = ({
   progress,
   onSelectOutfit,
+  onSelectAvatar,
   onUpdateName,
   onChangeLanguageOrAge,
 }) => {
@@ -52,10 +55,8 @@ export const ProfileBadgesGaston: React.FC<ProfileBadgesGastonProps> = ({
         <article className="lg:col-span-5 bg-light-surface-container-lowest border-2 border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
           <div className="flex items-center justify-between gap-gutter-md">
             <div className="flex items-center gap-gutter-md min-w-0">
-              <div className="w-16 h-16 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center border-2 border-light-secondary shrink-0">
-                <span className="material-symbols-outlined text-headline-lg" aria-hidden="true">
-                  face
-                </span>
+              <div className="w-16 h-16 rounded-full bg-light-secondary-container flex items-center justify-center border-2 border-light-secondary shrink-0 text-4xl" aria-label="Avatar de l'enfant">
+                {CHILD_AVATARS.find((avatar) => avatar.id === progress.avatarId)?.emoji || '👧🏾'}
               </div>
               <div className="flex flex-col min-w-0">
                 {editingName ? (
@@ -186,6 +187,16 @@ export const ProfileBadgesGaston: React.FC<ProfileBadgesGastonProps> = ({
             </div>
           </div>
         </article>
+      </section>
+
+      {/* Child avatar customization */}
+      <section className="bg-light-surface-container-lowest border-2 border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-headline text-headline-sm text-light-on-surface">Mon avatar</h2>
+          <span className="font-label text-label-sm text-light-secondary">Personnalisation</span>
+        </div>
+        <p className="font-body text-body-md text-light-on-surface-variant">Change ton personnage quand tu veux. Ton choix est enregistré dans ton profil.</p>
+        <AvatarPicker value={progress.avatarId || 'aya'} onChange={onSelectAvatar} compact />
       </section>
 
       {/* Badges & Trophies */}
