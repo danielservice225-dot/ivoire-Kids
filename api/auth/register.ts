@@ -1,0 +1,29 @@
+import { hash } from 'bcryptjs';
+import { ensureSchema, getSql, createSession, setSessionCookie, methodNotAllowed } from '../_lib/db';
+
+export default async function handler(req: any, res: any) {
+  if (req.method !== 'POST') return methodNotAllowed(res, 'POST');
+  const fullName = String(req.body?.fullName || '').trim().slice(0, 100);
+  const email = String(req.body?.email || '').trim().toLowerCase().slice(0, 254);
+  const password = String(req.body?.password || '');
+  if (fullName.length < 2 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length < 10) {
+    return res.status(400).json({ error: 'Nom, adresse e-mail valide et mot de passe de 10 caractères minimum requis.' });
+  }
+  try {
+    await ensureSchema();
+    const sql = getSql();
+    const passwordHash = await hash(password, 12);
+    const rows = await sql`INSERT INTO parents (full_name, email, password_hash)
+      VALUES (${fullName}, ${email}, ${passwordHash})
+      ON CONFLICT (email) DO NOTHING
+      RETURNING id, full_name, email, role`;
+    if (!rows.length) return res.status(409).json({ error: 'Un compte existe déjà avec cette adresse e-mail.' });
+    const parent = rows[0] as any;
+    const token = await createSession(parent.id);
+    setSessionCookie(res, token);
+    return res.status(201).json({ parent: { id: parent.id, fullName: parent.full_name, email: parent.email, role: parent.role } });
+  } catch (error) {
+    console.error('Registration failed', error);
+    return res.status(503).json({ error: 'Inscription indisponible. Vérifie la configuration Neon et AUTH_SECRET.' });
+  }
+}
