@@ -1,4 +1,4 @@
-import { ensureSchema, getSql, methodNotAllowed } from './_lib/db';
+import { ensureSchema, getSql, methodNotAllowed } from '../lib/server/db';
 
 export default async function handler(req: any, res: any) {
   if (req.method !== 'GET') return methodNotAllowed(res, 'GET');
