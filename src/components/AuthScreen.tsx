@@ -3,7 +3,7 @@ import React, { useState } from 'react';
 type AuthParent = { id: string; fullName: string; email: string; role: string };
 
 interface AuthScreenProps {
-  onAuthenticated: (parent: AuthParent) => void;
+  onAuthenticated: (parent: AuthParent, isNewAccount: boolean) => void;
 }
 
 export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
@@ -27,7 +27,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthenticated }) => {
       });
       const data = await response.json();
       if (!response.ok) throw new Error(data.error || 'Une erreur est survenue.');
-      onAuthenticated(data.parent as AuthParent);
+      onAuthenticated(data.parent as AuthParent, mode === 'register');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Connexion impossible. Réessaie.');
     } finally {
