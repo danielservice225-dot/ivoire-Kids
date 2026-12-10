@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Peuple, UserProgress } from '../types/ivoire';
 import { getPeoplePath, PEOPLE_PATH_SOURCE_LINKS, PEOPLE_SPECIFIC_SOURCES } from '../data/peopleLearningPaths';
 import { playSuccessChime } from '../utils/audio';
@@ -22,6 +22,27 @@ export const PeopleDailyPath: React.FC<Props> = ({ peuple, progress, onCompleteD
   const [showLesson, setShowLesson] = useState(false);
   const [choice, setChoice] = useState('');
   const [feedback, setFeedback] = useState('');
+  const [audioMessage, setAudioMessage] = useState('');
+  const isEarlyReader = progress.ageGroup === '5-7';
+
+  useEffect(() => () => {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+  }, []);
+
+  const readLesson = () => {
+    if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
+      setAudioMessage('La lecture audio n’est pas disponible sur cet appareil.');
+      return;
+    }
+    window.speechSynthesis.cancel();
+    const narration = new SpeechSynthesisUtterance(`${day.title}. ${day.objective}. ${day.discovery}. Mission : ${day.activity}.`);
+    narration.lang = 'fr-FR';
+    narration.rate = isEarlyReader ? 0.82 : 0.94;
+    narration.onstart = () => setAudioMessage('Lecture audio en cours…');
+    narration.onend = () => setAudioMessage('Lecture terminée.');
+    narration.onerror = () => setAudioMessage('La lecture audio a rencontré un problème sur cet appareil.');
+    window.speechSynthesis.speak(narration);
+  };
 
   const submit = () => {
     if (choice !== day.answer) {
@@ -59,10 +80,13 @@ export const PeopleDailyPath: React.FC<Props> = ({ peuple, progress, onCompleteD
         <div className="rounded-md bg-light-surface-container-low p-gutter-md flex flex-col gap-2">
           <h3 className="font-title text-title-md text-light-on-surface">La découverte de Gaston</h3>
           <p className="font-body text-body-md text-light-on-surface">{day.discovery}</p>
+          <button type="button" onClick={readLesson} className="self-start mt-2 px-3 py-2 rounded-md border border-light-outline-variant font-label text-label-sm text-light-primary">▶ Écouter la leçon</button>
+          {audioMessage && <p role="status" className="font-body text-body-sm text-light-secondary">{audioMessage} La voix est une synthèse vocale française de l’appareil, pas un enregistrement traditionnel.</p>}
+          {day.source && <p className="font-body text-body-sm text-light-secondary">Source de cette découverte : <a className="underline text-light-primary" href={day.source.url} target="_blank" rel="noreferrer">{day.source.label}</a></p>}
         </div>
         <div className="rounded-md border border-light-outline-variant p-gutter-md">
-          <h3 className="font-title text-title-md text-light-on-surface">Ta mission</h3>
-          <p className="font-body text-body-md text-light-on-surface-variant">{day.activity}</p>
+          <h3 className="font-title text-title-md text-light-on-surface">{isEarlyReader ? 'Le jeu de Gaston' : 'Ta mission'}</h3>
+          <p className="font-body text-body-md text-light-on-surface-variant">{isEarlyReader ? `Avec un adulte, fais cette petite mission : ${day.activity}` : day.activity}</p>
         </div>
         {alreadyLearnedToday && !completed[currentIndex] && <p className="font-label text-label-sm text-light-secondary">Tu as déjà validé une étape aujourd’hui. Reviens demain pour la suite de ton parcours.</p>}
         {allDone && <p className="font-label text-label-sm text-light-secondary">Bravo ! Tu as terminé les 28 jours de ce parcours. Les prochaines étapes seront ajoutées après leur vérification documentaire.</p>}
@@ -90,7 +114,7 @@ export const PeopleDailyPath: React.FC<Props> = ({ peuple, progress, onCompleteD
       {showLesson && (
         <div className="fixed inset-0 z-50 bg-light-on-surface/60 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="daily-quiz-title">
           <div className="max-w-lg w-full rounded-lg bg-light-surface-container-lowest border-2 border-light-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
-            <div className="flex justify-between items-center gap-2"><span className="font-label text-label-sm text-light-secondary">Défi du jour • +20 XP</span><button type="button" onClick={() => setShowLesson(false)} aria-label="Fermer" className="w-9 h-9 rounded-full bg-light-surface-container flex items-center justify-center"><span className="material-symbols-outlined">close</span></button></div>
+            <div className="flex justify-between items-center gap-2"><span className="font-label text-label-sm text-light-secondary">{isEarlyReader ? 'Petit jeu de Gaston' : 'Défi du jour'} • +20 XP</span><button type="button" onClick={() => setShowLesson(false)} aria-label="Fermer" className="w-9 h-9 rounded-full bg-light-surface-container flex items-center justify-center"><span className="material-symbols-outlined">close</span></button></div>
             <h2 id="daily-quiz-title" className="font-display text-headline-md text-light-on-surface">{day.question}</h2>
             <div className="flex flex-col gap-2">{day.choices.map((item) => <button type="button" key={item} onClick={() => { setChoice(item); setFeedback(''); }} className={`text-left rounded-md border-2 p-gutter-md font-body text-body-md ${choice === item ? 'border-light-primary bg-light-surface-container' : 'border-light-outline-variant'}`}>{item}</button>)}</div>
             {feedback && <p role="status" className="font-label text-label-sm text-light-secondary">{feedback}</p>}
