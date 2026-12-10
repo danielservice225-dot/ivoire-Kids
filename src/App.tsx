@@ -22,8 +22,23 @@ import {
   UserProgress,
 } from './types/ivoire';
 
+const EMPTY_PROGRESS: UserProgress = {
+  ...INITIAL_PROGRESS,
+  name: 'Mon enfant',
+  streakDays: 0,
+  totalXp: 0,
+  dailyXp: 0,
+  completedLessonIds: [],
+  chestClaimed: false,
+  discoveredPeupleIds: [],
+  spokenWordsCount: 0,
+  wordsMastered: 0,
+  history: [],
+  onboarded: false,
+};
+
 export default function App() {
-  const [progress, setProgress] = useState<UserProgress>(INITIAL_PROGRESS);
+  const [progress, setProgress] = useState<UserProgress>(EMPTY_PROGRESS);
   const [peuples, setPeuples] = useState<Peuple[]>(INITIAL_PEUPLES);
   const [parent, setParent] = useState<{ id: string; fullName: string; email: string; role: string } | null>(null);
   const [childId, setChildId] = useState<string | null>(null);
@@ -56,14 +71,16 @@ export default function App() {
         if (childrenResponse.ok) {
           const childrenData = await childrenResponse.json();
           const firstChild = childrenData.children?.[0];
+          if (!firstChild) setProgress(EMPTY_PROGRESS);
           if (firstChild) {
             setChildId(firstChild.id);
-            setProgress((prev) => ({
-              ...prev,
-              name: firstChild.name || prev.name,
-              ageGroup: firstChild.ageGroup || prev.ageGroup,
-              selectedPeupleId: firstChild.selectedPeupleId || prev.selectedPeupleId,
-            }));
+            setProgress({
+              ...EMPTY_PROGRESS,
+              name: firstChild.name || EMPTY_PROGRESS.name,
+              ageGroup: firstChild.ageGroup || EMPTY_PROGRESS.ageGroup,
+              selectedPeupleId: firstChild.selectedPeupleId || EMPTY_PROGRESS.selectedPeupleId,
+              onboarded: true,
+            });
             const progressResponse = await fetch('/api/progress', { credentials: 'same-origin' });
             if (progressResponse.ok) {
               const saved = await progressResponse.json();
@@ -161,7 +178,7 @@ export default function App() {
     await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
     setParent(null);
     setChildId(null);
-    setProgress(INITIAL_PROGRESS);
+    setProgress(EMPTY_PROGRESS);
     setView('onboarding');
   };
 
@@ -345,8 +362,9 @@ export default function App() {
   }
 
   if (!parent) {
-    return <AuthScreen onAuthenticated={async (authenticatedParent) => {
+    return <AuthScreen onAuthenticated={async (authenticatedParent, isNewAccount) => {
       setParent(authenticatedParent);
+      if (isNewAccount) setProgress(EMPTY_PROGRESS);
       try {
         const [childrenResponse, peuplesResponse] = await Promise.all([
           fetch('/api/children', { credentials: 'same-origin' }),
