@@ -5,6 +5,7 @@ import { PeopleDailyPath } from './components/PeopleDailyPath';
 import { InteractiveLesson } from './components/InteractiveLesson';
 import { OnboardingScreen } from './components/OnboardingScreen';
 import { ParentsAdminSpace } from './components/ParentsAdminSpace';
+import { LearningPathAdmin } from './components/LearningPathAdmin';
 import { PeoplesMapLibrary } from './components/PeoplesMapLibrary';
 import { PeupleDetailSheet } from './components/PeupleDetailSheet';
 import { ProfileBadgesGaston } from './components/ProfileBadgesGaston';
@@ -179,6 +180,7 @@ export default function App() {
     setParent(null);
     setChildId(null);
     setProgress(EMPTY_PROGRESS);
+    setDataHydrated(false);
     setView('onboarding');
   };
 
@@ -428,6 +430,11 @@ export default function App() {
     );
   }
 
+  if (view === 'admin-parcours') {
+    if (parent.role !== 'admin') return <div className="min-h-screen flex items-center justify-center p-6 text-center"><div><h1 className="text-xl font-semibold">Accès réservé</h1><p className="mt-2">Cette page est réservée aux administrateurs Ivoire Kids.</p><button className="mt-4 rounded-md bg-light-primary px-4 py-2 text-white" onClick={() => setView('parcours')}>Retour au parcours</button></div></div>;
+    return <LearningPathAdmin peuples={peuples} onBack={() => setView('parcours')} onLogout={handleLogout} />;
+  }
+
   if (view === 'admin' || view === 'parents') {
     return (
       <ParentsAdminSpace
@@ -440,6 +447,7 @@ export default function App() {
         onUpdateParental={handleUpdateParental}
         onResetProgress={handleResetProgress}
         onBackToKids={() => setView('parcours')}
+        onLogout={handleLogout}
       />
     );
   }
@@ -460,6 +468,8 @@ export default function App() {
       progress={progress}
       onNavigate={handleNavigate}
       onOpenOnboarding={() => setView('onboarding')}
+      onLogout={handleLogout}
+      isAdmin={parent.role === 'admin'}
     >
       {view === 'parcours' && (
         <>

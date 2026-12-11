@@ -10,13 +10,27 @@ interface Props {
 }
 
 export const PeopleDailyPath: React.FC<Props> = ({ peuple, progress, onCompleteDay }) => {
-  const path = useMemo(() => getPeoplePath(peuple), [peuple]);
+  const defaultPath = useMemo(() => getPeoplePath(peuple), [peuple]);
+  const [customPath, setCustomPath] = useState<ReturnType<typeof getPeoplePath> | null>(null);
+  const path = customPath && customPath.length ? customPath : defaultPath;
+
+  useEffect(() => {
+    let active = true;
+    setCustomPath(null);
+    fetch(`/api/learning-path-content?peupleId=${encodeURIComponent(peuple.id)}`, { credentials: 'same-origin' })
+      .then(async (response) => response.ok ? response.json() : null)
+      .then((data) => {
+        if (active && Array.isArray(data?.lessons) && data.lessons.length) setCustomPath(data.lessons);
+      })
+      .catch((error) => console.error('Custom learning path load failed', error));
+    return () => { active = false; };
+  }, [peuple.id]);
   const sources = [...PEOPLE_PATH_SOURCE_LINKS, ...(PEOPLE_SPECIFIC_SOURCES[peuple.id] || [])];
   const prefix = `people:${peuple.id}:day:`;
   const completed = path.map((_, index) => progress.completedLessonIds.includes(prefix + (index + 1)));
   const nextIndex = completed.findIndex((done) => !done);
   const currentIndex = nextIndex === -1 ? path.length - 1 : nextIndex;
-  const day = path[currentIndex];
+  const day = path[currentIndex] || defaultPath[0];
   const today = new Date().toLocaleDateString('en-CA');
   const alreadyLearnedToday = progress.lastDailyLessonDate === today && progress.lastDailyPeupleId === peuple.id;
   const [showLesson, setShowLesson] = useState(false);

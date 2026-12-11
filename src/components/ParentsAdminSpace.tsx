@@ -11,6 +11,7 @@ interface ParentsAdminSpaceProps {
   onUpdateParental: (settings: ParentalSettings) => void;
   onResetProgress: () => void;
   onBackToKids: () => void;
+  onLogout: () => void;
 }
 
 export const ParentsAdminSpace: React.FC<ParentsAdminSpaceProps> = ({
@@ -22,6 +23,7 @@ export const ParentsAdminSpace: React.FC<ParentsAdminSpaceProps> = ({
   onUpdateParental,
   onResetProgress,
   onBackToKids,
+  onLogout,
 }) => {
   const [activeTab, setActiveTab] = useState<'admin' | 'parents'>(initialTab);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -151,6 +153,7 @@ export const ParentsAdminSpace: React.FC<ParentsAdminSpaceProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-gutter-sm">
+          <button type="button" onClick={onLogout} className="inline-flex items-center gap-1 px-3 py-2 rounded-md border-2 border-light-outline-variant font-label text-label-md text-light-on-surface"><span className="material-symbols-outlined">logout</span>Déconnexion</button>
           {/* Role Switcher Tabs */}
           <div role="tablist" aria-label="Espace de gestion" className="inline-flex flex-wrap gap-gutter-xs p-1 rounded-lg bg-light-surface-container">
             <button
