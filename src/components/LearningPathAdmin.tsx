@@ -12,7 +12,7 @@ const emptyLesson = (): Lesson => ({
   source: undefined, status: 'BROUILLON',
 });
 
-export const LearningPathAdmin: React.FC<{ peuples: Peuple[]; onBack: () => void }> = ({ peuples, onBack }) => {
+export const LearningPathAdmin: React.FC<{ peuples: Peuple[]; onBack: () => void; onLogout: () => void }> = ({ peuples, onBack, onLogout }) => {
   const [peupleId, setPeupleId] = useState(peuples[0]?.id || '');
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [draft, setDraft] = useState<Lesson>(emptyLesson());
@@ -65,7 +65,7 @@ export const LearningPathAdmin: React.FC<{ peuples: Peuple[]; onBack: () => void
     <div className="max-w-6xl mx-auto flex flex-col gap-gutter-lg">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div><p className="font-label text-label-sm text-light-primary uppercase tracking-wide">Administration pédagogique</p><h1 className="font-display text-headline-lg">Gestion des parcours linguistiques</h1><p className="font-body text-body-md text-light-on-surface-variant">Crée les leçons propres à chaque ethnie et à sa langue. Les brouillons restent invisibles aux enfants.</p></div>
-        <button onClick={onBack} className="px-4 py-2 rounded-md border border-light-outline-variant">Retour à l’espace enfant</button>
+        <div className="flex gap-2"><button onClick={onBack} className="px-4 py-2 rounded-md border border-light-outline-variant">Retour à l’espace enfant</button><button onClick={onLogout} className="px-4 py-2 rounded-md bg-light-primary text-white">Déconnexion</button></div>
       </header>
       <section className="rounded-xl border-2 border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-3">
         <label className="font-label text-label-md">Ethnie / parcours à modifier
