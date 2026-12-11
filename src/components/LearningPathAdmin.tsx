@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Peuple } from '../types/ivoire';
+import { LearningPathAgent } from './LearningPathAgent';
 
 type Lesson = {
   id: string; title: string; theme: string; objective: string; discovery: string;
@@ -67,6 +68,10 @@ export const LearningPathAdmin: React.FC<{ peuples: Peuple[]; onBack: () => void
         <div><p className="font-label text-label-sm text-light-primary uppercase tracking-wide">Administration pédagogique</p><h1 className="font-display text-headline-lg">Gestion des parcours linguistiques</h1><p className="font-body text-body-md text-light-on-surface-variant">Crée les leçons propres à chaque ethnie et à sa langue. Les brouillons restent invisibles aux enfants.</p></div>
         <div className="flex gap-2"><button onClick={onBack} className="px-4 py-2 rounded-md border border-light-outline-variant">Retour à l’espace enfant</button><button onClick={onLogout} className="px-4 py-2 rounded-md bg-light-primary text-white">Déconnexion</button></div>
       </header>
+      {selected && <LearningPathAgent peuple={selected} onImport={(generated) => {
+        setLessons((previous) => [...previous, ...generated]);
+        setMessage(generated.length + ' brouillon(s) ajouté(s). Vérifie les sources, puis enregistre le parcours.');
+      }} />}
       <section className="rounded-xl border-2 border-light-outline-variant bg-light-surface-container-lowest p-gutter-lg flex flex-col gap-3">
         <label className="font-label text-label-md">Ethnie / parcours à modifier
           <select value={peupleId} onChange={(e) => { setPeupleId(e.target.value); setEditingId(null); setDraft(emptyLesson()); }} className="mt-2 block w-full rounded-md border border-light-outline-variant bg-white p-3">
