@@ -5,6 +5,7 @@ import { PeopleDailyPath } from './components/PeopleDailyPath';
 import { InteractiveLesson } from './components/InteractiveLesson';
 import { OnboardingScreen } from './components/OnboardingScreen';
 import { ParentsAdminSpace } from './components/ParentsAdminSpace';
+import { LearningPathAdmin } from './components/LearningPathAdmin';
 import { PeoplesMapLibrary } from './components/PeoplesMapLibrary';
 import { PeupleDetailSheet } from './components/PeupleDetailSheet';
 import { ProfileBadgesGaston } from './components/ProfileBadgesGaston';
@@ -179,6 +180,7 @@ export default function App() {
     setParent(null);
     setChildId(null);
     setProgress(EMPTY_PROGRESS);
+    setDataHydrated(false);
     setView('onboarding');
   };
 
@@ -428,6 +430,11 @@ export default function App() {
     );
   }
 
+  if (view === 'admin-parcours') {
+    if (parent.role !== 'admin') { setView('parcours'); return null; }
+    return <LearningPathAdmin peuples={peuples} onBack={() => setView('parcours')} />;
+  }
+
   if (view === 'admin' || view === 'parents') {
     return (
       <ParentsAdminSpace
@@ -460,6 +467,8 @@ export default function App() {
       progress={progress}
       onNavigate={handleNavigate}
       onOpenOnboarding={() => setView('onboarding')}
+      onLogout={handleLogout}
+      isAdmin={parent.role === 'admin'}
     >
       {view === 'parcours' && (
         <>
