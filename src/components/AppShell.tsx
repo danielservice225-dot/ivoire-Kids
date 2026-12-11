@@ -7,6 +7,8 @@ interface AppShellProps {
   progress: UserProgress;
   onNavigate: (view: AppView) => void;
   onOpenOnboarding: () => void;
+  onLogout: () => void;
+  isAdmin: boolean;
   children: React.ReactNode;
 }
 
@@ -16,6 +18,8 @@ export const AppShell: React.FC<AppShellProps> = ({
   progress,
   onNavigate,
   onOpenOnboarding,
+  onLogout,
+  isAdmin,
   children,
 }) => {
   const firstName = progress.name.split(' ')[0] || 'Aya';
@@ -116,6 +120,14 @@ export const AppShell: React.FC<AppShellProps> = ({
             </span>
             <span className="text-label-md whitespace-nowrap">Espace Parents</span>
           </button>
+          {isAdmin && <button
+            type="button"
+            onClick={() => onNavigate('admin-parcours')}
+            className={`w-full flex items-center gap-gutter-sm px-gutter-md py-2 rounded-md font-label text-left cursor-pointer ${currentView === 'admin-parcours' ? 'bg-light-surface-container text-light-primary' : 'text-light-on-surface-variant hover:bg-light-surface-container-low'}`}
+          >
+            <span className="material-symbols-outlined text-title-md" aria-hidden="true">edit_note</span>
+            <span className="text-label-md whitespace-nowrap">Gestion des parcours</span>
+          </button>}
           <button
             type="button"
             onClick={() => onNavigate('admin')}
@@ -190,7 +202,13 @@ export const AppShell: React.FC<AppShellProps> = ({
 
             <button
               type="button"
-              onClick={() => onNavigate(currentView === 'admin' || currentView === 'parents' ? 'parcours' : 'parents')}
+              onClick={onLogout}
+              className="w-9 h-9 rounded-md bg-light-surface-container-low border-2 border-light-outline-variant flex items-center justify-center text-light-on-surface-variant cursor-pointer"
+              aria-label="Se déconnecter" title="Se déconnecter"
+            ><span className="material-symbols-outlined text-title-md">logout</span></button>
+            <button
+              type="button"
+              onClick={() => onNavigate(currentView === 'admin' || currentView === 'parents' || currentView === 'admin-parcours' ? 'parcours' : 'parents')}
               className="lg:hidden w-9 h-9 rounded-md bg-light-surface-container-low border-2 border-light-outline-variant flex items-center justify-center text-light-on-surface-variant cursor-pointer"
               aria-label="Espace Parents et Enseignants"
               title="Espace Parents & Admin"
