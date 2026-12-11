@@ -21,7 +21,8 @@ export type AppView =
   | 'vocal'
   | 'profil'
   | 'parents'
-  | 'admin';
+  | 'admin'
+  | 'admin-parcours';
 
 export interface VocabItem {
   id: string;
