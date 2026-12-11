@@ -31,7 +31,7 @@ export const LearningPathAgent: React.FC<{ peuple: Peuple; onImport: (lessons: L
       const identities = [peuple.name, peuple.language].map(normalize).filter((value) => value.length >= 3);
       const relevant = found.filter((item) => identities.some((identity) => normalize(item.title + ' ' + item.snippet).includes(identity)));
       if (!relevant.length) throw new Error('Les résultats ne mentionnent pas clairement ce peuple ou sa langue. Aucun cours ne sera créé à partir de sources non pertinentes.');
-      const aiResponse = await fetch('/api/learning-path-agent', {
+      const aiResponse = await fetch('/api/cultural-research', {
         method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ peupleId: peuple.id, peupleName: peuple.name, language: peuple.language, topic: topic.trim(), sources: relevant }),
       });
