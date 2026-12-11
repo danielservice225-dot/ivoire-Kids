@@ -431,7 +431,7 @@ export default function App() {
   }
 
   if (view === 'admin-parcours') {
-    if (parent.role !== 'admin') { setView('parcours'); return null; }
+    if (parent.role !== 'admin') return <div className="min-h-screen flex items-center justify-center p-6 text-center"><div><h1 className="text-xl font-semibold">Accès réservé</h1><p className="mt-2">Cette page est réservée aux administrateurs Ivoire Kids.</p><button className="mt-4 rounded-md bg-light-primary px-4 py-2 text-white" onClick={() => setView('parcours')}>Retour au parcours</button></div></div>;
     return <LearningPathAdmin peuples={peuples} onBack={() => setView('parcours')} />;
   }
 
